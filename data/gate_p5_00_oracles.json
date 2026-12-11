@@ -1,0 +1,46 @@
+{
+  "gate": "P5-00",
+  "pointwise_geometries": [
+    {
+      "name": "Flat_Kerr_chi0.985",
+      "einstein_err": 6.938893903907228e-17,
+      "maxwell_err": 0.0,
+      "bianchi_err": 0.0
+    },
+    {
+      "name": "KN_AdS4_generic",
+      "einstein_err": 1.887379141862766e-15,
+      "maxwell_err": 3.3306690738754696e-16,
+      "bianchi_err": 1.1102230246251565e-16
+    },
+    {
+      "name": "KN_AdS4_near_hor",
+      "einstein_err": 7.775735610948686e-11,
+      "maxwell_err": 1.2534544664146927e-13,
+      "bianchi_err": 8.881784197001252e-16
+    },
+    {
+      "name": "KN_AdS4_CCMM_cpx",
+      "einstein_err": 2.1094253516917186e-15,
+      "maxwell_err": 4.440896863058399e-16,
+      "bianchi_err": 8.326679743293576e-17
+    }
+  ],
+  "oracles_2d": {
+    "grid": [
+      28,
+      28
+    ],
+    "n_tau": 2,
+    "m_phi": 1,
+    "xi_g": 0.4,
+    "xi_A": 2.5,
+    "err_1A": 1.1646854810351972e-12,
+    "err_1B_phys": 1.6623333267910958e-15,
+    "err_1B_cov": 5.397365451211399e-16,
+    "err_1C": 1.5531958614274532e-12,
+    "err_1D": 3.998504967009399e-12,
+    "err_1D0": 1.2637297732238703e-12,
+    "err_1E": 1.0147211288545601e-14
+  }
+}

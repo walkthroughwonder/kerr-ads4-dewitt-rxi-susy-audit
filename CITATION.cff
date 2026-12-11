@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Cross-Dimensional DeWitt R_xi Gauge-Invariance Audit of 4D Kerr and Kerr-Newman-AdS4 One-Loop Quantum Gravity: Genuine 4D PT-Breaking Exceptional Points, Falsification of Decoupled 1/4-BPS Termination, Euclidean Electric Bilinear-Norm Sign Flip, and Exact 4D Complex CCMM SUSY Pairing"
+message: "If you use this software, datasets, or manuscript, please cite this artifact."
+type: software
+authors:
+  - family-names: Rosero
+    given-names: Edwin
+repository-code: "https://github.com/walkthroughwonder/kerr-ads4-dewitt-rxi-susy-audit"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-11"
+keywords:
+  - quantum gravity
+  - Kerr black hole
+  - Kerr-Newman-AdS4
+  - 1/4-BPS black holes
+  - DeWitt supermetric
+  - R_xi gauge invariance
+  - PT-symmetry breaking
+  - exceptional points
+  - Rarita-Schwinger
+  - Super-Schwarzian
+  - spectral methods

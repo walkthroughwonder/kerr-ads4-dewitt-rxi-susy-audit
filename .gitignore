@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+paper/paper.aux
+paper/paper.bbl
+paper/paper.blg
+paper/paper.log
+paper/paper.out
+paper/paper.toc
+paper/paper.pdf

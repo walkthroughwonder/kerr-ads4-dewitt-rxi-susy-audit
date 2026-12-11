@@ -1,0 +1,47 @@
+{
+  "title": "Cross-Dimensional DeWitt R_xi Gauge-Invariance Audit of 4D Kerr and Kerr-Newman-AdS4 One-Loop Quantum Gravity: Genuine 4D PT-Breaking Exceptional Points, Falsification of Decoupled 1/4-BPS Termination, Euclidean Electric Bilinear-Norm Sign Flip, and Exact 4D Complex CCMM SUSY Pairing",
+  "upload_type": "software",
+  "description": "Standalone zero-finite-difference (ComplexDual/ComplexJet2) 14-component exact DeWitt-metric two-parameter covariant R_xi (xi_g, xi_A) bosonic and 16-component Rarita-Schwinger gravitino 2D (r, theta) spectral suite for 4D Kerr, Kerr-AdS4, and Kerr-Newman-AdS4 black holes in minimal 4D N=2 gauged supergravity. Establishes: (1) strict gauge invariance, exact square-root branch-point monodromy, and Petermann divergence of 4D PT-breaking exceptional points on flat Kerr, vacuum Kerr-AdS4, and charged KN-AdS4 (contrasting with the falsified 5D decoupled bubble in Paper IV), while falsifying Paper II's decoupled-gauge 1/4-BPS termination at q_BPS = 0.625; (2) zero-shared-code 10-12 digit 1D radial ODE validation on static 4D RN-AdS4 and an exact closed-form Euclidean electric bilinear-norm sign-flip theorem and spin-a null surface; (3) exact complexified finite-T_H 4D CCMM supersymmetric saddle Killing spinors, non-circular linearized local-SUSY map S_{eps_-}, and holonomy-shifted level-by-level Bose-Fermi pairing; (4) zero-free-parameter analytic 4D NHEG/BHIT slopes (including exact 192*pi/13) and the 2x2 susceptibility matrix chi_IJ proof. Includes 5-gate verification harness (P5-00..P5-04), archived JSON datasets, 300-DPI 4-panel figure, and LaTeX manuscript.",
+  "creators": [
+    {
+      "name": "Rosero, Edwin",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "quantum gravity",
+    "Kerr black hole",
+    "Kerr-Newman-AdS4",
+    "1/4-BPS black holes",
+    "DeWitt supermetric",
+    "R_xi gauge invariance",
+    "PT-symmetry breaking",
+    "exceptional points",
+    "Rarita-Schwinger",
+    "Super-Schwarzian",
+    "spectral methods"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25087061",
+      "relation": "continues",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24760109",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24738198",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.24717016",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

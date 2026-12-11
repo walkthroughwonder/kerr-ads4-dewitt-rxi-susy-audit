@@ -1,0 +1,450 @@
+\ifx\XeTeXversion\undefined\pdfoutput=1\fi
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=0.80in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!65!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{caption}
+\usepackage{cite}
+\usepackage{placeins}
+
+\captionsetup{font=small,labelfont=bf,margin=4pt}
+\emergencystretch=2em
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\AdS}{\mathrm{AdS}}
+\newcommand{\PT}{\mathcal{PT}}
+\newcommand{\Odec}{\mathcal{O}_{\mathrm{dec}}}
+\newcommand{\Ocov}{\mathcal{O}_{\mathrm{cov}}}
+\newcommand{\Lphys}{\mathcal{L}_{\mathrm{phys}}}
+\newcommand{\Lcov}{\mathcal{L}_{\mathrm{cov}}}
+\newcommand{\GDW}{\mathcal{G}_{\mathrm{DW}}}
+\newcommand{\Drs}{\mathcal{D}_{3/2}}
+\newcommand{\Dhat}{\widehat{D}}
+\newcommand{\code}[1]{{\normalfont\nolinkurl{#1}}}
+
+\title{\vspace{-1.2cm}\bfseries Cross-Dimensional DeWitt $R_\xi$ Gauge-Invariance Audit of 4D Kerr and Kerr--Newman--$\AdS_4$ One-Loop Quantum Gravity\\[4pt]
+\large Genuine 4D $\PT$-Breaking Exceptional Points, Falsification of Decoupled 1/4-BPS Termination, Euclidean Electric Bilinear-Norm Sign Flip, Exact Complex CCMM SUSY Pairing, and Zero-Parameter Analytic Slopes}
+
+\author{Edwin Rosero\thanks{Independent Researcher. Computational architecture, symbolic/numerical implementation, and verification assisted by Google Gemini. Standalone code, archived datasets, figure scripts, and 5-gate verification harness: \url{https://github.com/walkthroughwonder/kerr-ads4-dewitt-rxi-susy-audit}. Companion papers in this series: Paper~I (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24717016}{10.5281/zenodo.24717016}), Paper~II (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24738198}{10.5281/zenodo.24738198}), Paper~III (Zenodo DOI \href{https://doi.org/10.5281/zenodo.24760109}{10.5281/zenodo.24760109}), and Paper~IV (Zenodo DOI \href{https://doi.org/10.5281/zenodo.25087061}{10.5281/zenodo.25087061}).}}
+
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Paper~IV~\cite{Rosero2026d} demonstrated that subjecting five-dimensional rotating charged $\AdS_5$ CCLP black holes to an exact DeWitt-supermetric two-parameter covariant $R_\xi$ gauge-invariance audit $(\xi_g, \xi_A)$ cleanly \textbf{falsifies} the apparent 5D $n_\tau = 3$ re-entrant $\PT$-breaking exceptional point ($\PT$-EP) bubble as an artifact of decoupled harmonic+Lorenz gauge fixing whenever $F_{ab} \neq 0$. That finding immediately places all earlier four-dimensional $\PT$-EP and 1/4-BPS claims from Papers~I--III~\cite{Rosero2026a,Rosero2026b,Rosero2026c} under the same mandatory test. Returning directly to the raw quadratic Euclidean minimal 4D $\mathcal{N}=2$ gauged supergravity action with the exact DeWitt supermetric $\GDW$, Gibbons--Hawking--Perry (GHP) conformal rotation~\cite{Gibbons1978}, analytically composed two-parameter covariant $R_\xi$ gauge fixing $(\xi_g, \xi_A)$, normalizable $\AdS_4$ radial compactification, and a zero-shared-code 1D radial ODE benchmark, we build a standalone 5-gate verification suite (Gates~P5-00--P5-04) establishing four principal results---combining decisive survivals with an explicit self-correction of Paper~II:
+\begin{enumerate}
+  \item \textbf{Cross-Dimensional Resolution of $\PT$-EPs and Falsification of Paper~II's Decoupled 1/4-BPS Termination (Gates P5-00, P5-02):} Unlike 5D CCLP, the 4D $\PT$-breaking exceptional points \textbf{survive} in the exact DeWitt-covariant operator $\Lcov(\xi_g, \xi_A)$ (whose seven algebraic gauge, self-adjointness, and BRST/ghost oracles hold to $5.40\times 10^{-16}$--$4.00\times 10^{-12}$): on vacuum flat 4D Kerr ($L=\infty, M=1$), the pre- and post-EP eigenvalues are invariant across $\xi_g \in [0.4, 2.5]$ (a $6.25\times$ sweep, $+525\%$ from $0.4$ to $2.5$) to $3.81\times 10^{-8}$ and $9.43\times 10^{-9}$, exhibiting exact square-root branch-point monodromy $(\mathrm{Im}\,\lambda)^2 \propto (\chi_{\mathrm{EP}}-\chi)$ ($\chi_{\mathrm{EP}}=0.986104, R^2=0.99899$) and diverging biorthogonal Petermann factor $K_{\mathrm{Pet}} = 74.9 \to 351.0$ with $K_{\mathrm{Pet}}|\mathrm{Im}\,\lambda| = 5.79$--$5.82$; vacuum Kerr--$\AdS_4$ ($q=0, r_+/L=0.50$) is similarly invariant to $1.36\times 10^{-4}$--$2.13\times 10^{-4}$. \textbf{However, Paper~II's claimed termination of the charged $\PT$-EP at the 1/4-BPS charge $q_{\mathrm{BPS}} = 0.625$ is falsified as a decoupled-gauge artifact.} In exact covariant gauge, $T_{\mathrm{EP}}^{\mathrm{cov}}(q)$ remains strictly positive across $q_{\mathrm{BPS}} = 0.625$ at $T_{\mathrm{EP}}^{\mathrm{cov}}(0.625) = 0.004815$ ($5$-corner $(\xi_g, \xi_A) \in [0.4,2.5]^2$ spread $2.16\times 10^{-4}$, monodromy $R^2=0.99973$, $K_{\mathrm{Pet}} = 71.3 \to 339.1$), reaches $T_H=0$ only in the sub-BPS window near $q_c^{\mathrm{cov}} \approx 0.648$, and for $q \in (0.648, q_{\max}]$ the $\PT$-broken complex-conjugate pair persists all the way to $T_H = 0$ and flows continuously into static extremal RN--$\AdS_4$ ($a=0$, $\lambda = -0.64201 \pm 3.43974\ii$, $5$-corner spread $7.47\times 10^{-6}$).
+  \item \textbf{Zero-Shared-Code 10--12 Digit 1D Validation and Exact Euclidean Electric Bilinear-Norm Sign-Flip Theorem (Gates P5-01, P5-02):} An independent 6-component 1D radial ODE solver for static 4D RN--$\AdS_4$ (zero imports from the 2D core; all seven 1D oracles $8.84\times 10^{-16}$--$5.88\times 10^{-12}$) reproduces the full 2D 14-component PDE to $4.45\times 10^{-12}$ ($n_\tau=2$ $\mathrm{SL}(2,\mathbb{R})$, 12 digits) and $8.02\times 10^{-10}$--$5.63\times 10^{-9}$ ($U(1)$ modes, 9--10 digits). Analytically transforming the $\AdS_2 \times S^2$ $U(1)_{\mathrm{EM}}$ zero mode onto the exact covariant slice $B_{\mathrm{cov}} = 0$ yields a zero-parameter closed-form theorem: the physical quadratic action $I_{\mathrm{phys}}^{(2)}$ is strictly gauge-invariant, while the $S_{\mathrm{dual}}$-bilinear DeWitt norm flips sign and rescales by $-(1+6r_+^2)$, predicting $\lambda_n^{\mathrm{DEC}}/T_H = +\frac{2\pi|n|(1+6r_+^2)}{3r_+^3}$ and $\lambda_n^{\mathrm{COV}}/T_H = -\frac{2\pi|n|}{3r_+^3} = -(L_2^2/r_+^2)\,\lambda_n^{\mathrm{DEC}}/T_H$, verified across $r_+ \in \{0.40, 0.50, 0.80, 1.20\}$ and down to $T_H = 3\times 10^{-5}$ ($0.005\%$ on spin-2, $0.09\%$ on decoupled $U(1)$, $0.58\%$ on covariant $U(1)$). Tracking spin $a \in [0, 0.32]$ uncovers a covariant bilinear-norm null surface $\langle\Phi_{\mathrm{cov}},\GDW\Phi_{\mathrm{cov}}\rangle = 0$ at $a_{\mathrm{null}} \approx 0.267$ ($T_H=10^{-3}$), distinct from the physical 1/4-BPS susceptibility pole at $a = 0.25$.
+  \item \textbf{Exact 4D Complexified Finite-$T_H$ CCMM Saddle, Non-Circular $S_{\epsilon_-}$ Map, and Holonomy-Shifted Pairing (Gate P5-03):} On the exact complexified finite-$T_H$ supersymmetric KN--$\AdS_4$ saddle $q_{\mathrm{SUSY}}(r_+, a) = r_+(1+a) + \ii(r_+^2 - a)$ satisfying $\beta(2\Phi_e - \Omega_H L - 1) = 2\pi\ii$, we construct global 2D Killing spinors $\epsilon_\pm$ ($\|\Dhat\epsilon_\pm\| = 2.62\times 10^{-10}$ vs.\ $1.93\times 10^{-3}$ on the real slice), verify the non-circular linearized local-SUSY map $S_{\epsilon_-}: \psi_+ \mapsto (h_{ab}, \tilde{a}_c)$ on both gauge-to-gauge intertwining ($1.56\times 10^{-10}$) and non-pure-gauge physical on-shell Rarita--Schwinger modes ($\|\Lphys S_{\epsilon_-}(\psi_+^{\mathrm{phys}})\| = 1.35\times 10^{-7}$ vs.\ control $2.72\times 10^3$, $2.02\times 10^{10}\times$ suppression, $53.7\%$ non-gauge bosonic output), and solve the full 2D 16-component $\Drs$ operator with standardized unsquared $\gamma$-trace ratio $\|\gamma\cdot\tilde{\psi}\|/(2\|\tilde{\psi}\|) \sim 5\times 10^{-5}$. The $2\pi\ii$ holonomy shifts the gravitino ladder cleanly to $|\lambda_{n_\tau}^{\mathrm{SUSY}}| = |n_\tau - \frac{1}{2}|\cdot c_{\mathrm{RS}}\,T_H$ ($c_{\mathrm{RS}} = 7.7140 \to 7.7239 \to 7.7280$ for $T_H = 3\times 10^{-3} \to 10^{-3} \to 4\times 10^{-4}$; $n_\tau = \pm\frac{1}{2}$ gapped at $|\lambda|/T_H \approx 966$; conjugate pairing $+\frac{5}{2} \leftrightarrow -\frac{3}{2}$ to $1.3\times 10^{-4}$), realizing literal integer-by-integer $T_H^0$ index cancellation.
+  \item \textbf{Zero-Free-Parameter 4D Analytic NHEG/BHIT Slopes and $2\times 2$ $\chi_{IJ}$ Proof (Gate P5-04):} From classical KN--$\AdS_4$ thermodynamics (First Law $1.1\times 10^{-16}$) and Kunduri--Lucietti NHEG geometry~\cite{Kunduri2013}, we derive exact closed forms for the 1/4-BPS Schwarzian scale $C_{\mathrm{Sch}}(r_+) = \frac{4\pi^2 r_+^3}{(1-r_+^2)(1+6r_+^2+r_+^4)}$ and the rotating $\mathrm{SL}(2,\mathbb{R})$ slope $\lambda_n^{\mathrm{ten}}/T_H = \frac{4\pi n r_+}{r_+^2 + a^2/3}$, giving $\frac{192\pi}{13} = 46.398907$ at $(r_+, a) = (0.50, 0.25)$ vs.\ the live 2D PDE $46.1390 \to 46.3136 \to 46.3718$ ($-0.560\% \to -0.184\% \to -0.058\%$ at $T_H = 3\times 10^{-4}$), and prove via the $2\times 2$ grand-canonical susceptibility matrix $\chi_{IJ}$ (symmetry $9.9\times 10^{-17}$) that one eigenvalue diverges as $-1.2902/T_H$ along the 1/4-BPS curve while the $U(1)_R$ combination remains finite ($\chi_{\mathrm{fin}} = +0.277495$), unifying 4D ($U(1)^2 \to U(1)_R$) with Paper~IV's 5D ($U(1)^3 \to U(1)_R$) reduction.
+\end{enumerate}
+\end{abstract}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{0.8em}
+
+% ==============================================================================
+\section{Introduction and Cross-Dimensional Audit Mandate}
+\label{sec:intro}
+% ==============================================================================
+One-loop quantum gravity around near-extremal and near-BPS black holes has matured into a precision testing ground connecting Euclidean path integrals, near-horizon (Super-)Schwarzian effective theories~\cite{Sen2012,Iliesiu2021,Heydeman2020,Boruch2022,Iliesiu2022,Kapec2023,Rakic2023}, and microscopic superconformal indices~\cite{CaboBizet2018,Cassani2019}. Following full-spacetime numerical heat-kernel and spectral evaluations in spherically symmetric near-extremal geometries~\cite{Kolanowski2024}, Papers~I--IV of this series constructed zero-finite-difference full-spacetime 2D $(r,\theta)$ spectral eigensolvers for rotating 4D Kerr and Kerr--$\AdS_4$~\cite{Rosero2026a}, coupled 4D Kerr--Newman--$\AdS_4$ (KN--$\AdS_4$)~\cite{Rosero2026b}, 4D spin-$3/2$ Rarita--Schwinger gravitinos~\cite{Rosero2026c}, and 5D rotating charged Chong--Cveti\v{c}--L\"u--Pope (CCLP) $\AdS_5$ black holes~\cite{Rosero2026d}.
+
+In Paper~IV~\cite{Rosero2026d}, upgrading the 5D bosonic operator from naive decoupled harmonic+Lorenz gauge fixing to the exact DeWitt-supermetric two-parameter covariant $R_\xi$ operator $\Lcov(\xi_g, \xi_A)$ produced a decisive negative discovery: the apparent 5D $n_\tau = 3$ re-entrant $\PT$-breaking exceptional point ($\PT$-EP) bubble was \textbf{falsified} as a gauge-fixing artifact caused by omitting the electromagnetic diffeomorphism cross-coupling $F_{bc} a^c$ from the gauge-fixing functional $B_{\mathrm{cov}}$. Once exact DeWitt orthogonality was restored, the 5D $n_\tau = 3$ spectrum became strictly real and invariant to $8.1\times 10^{-5}$ across $(\xi_g, \xi_A) \in [0.4, 2.5]^2$.
+
+Scientific rigor requires applying the exact same DeWitt $R_\xi$ standard retroactively to all four-dimensional claims in Papers~I--III~\cite{Rosero2026a,Rosero2026b,Rosero2026c}. Specifically, four sharp questions must be settled from first principles without widening the physical model beyond minimal 4D $\mathcal{N}=2$ gauged supergravity:
+\begin{enumerate}
+  \item \textbf{Do the 4D $\PT$-breaking exceptional points survive exact DeWitt $R_\xi$ gauge fixing?} Vacuum flat Kerr and vacuum Kerr--$\AdS_4$ ($F_{ab}=0$) already have $B_{\mathrm{cov}} = B_{\mathrm{dec}}$, so their $\PT$-EPs should remain invariant under $\xi_g \in [0.4, 2.5]$ with true Jordan-block square-root monodromy~\cite{Bender2007,Heiss2012} and diverging biorthogonal Petermann factor~\cite{Petermann1979}. By contrast, charged KN--$\AdS_4$ ($F_{ab} \neq 0$) in Paper~II~\cite{Rosero2026b} used decoupled gauge fixing---so both the existence of the charged $\PT$-EP and Paper~II's headline claim that $T_{\mathrm{EP}}(q) \to 0$ precisely at the 1/4-BPS charge $q_{\mathrm{BPS}} = 0.625$ must be tested directly in $\Lcov(\xi_g, \xi_A)$.
+  \item \textbf{Why does the covariant $U(1)$ eigenvalue flip sign on Euclidean electric backgrounds, and can a zero-shared-code 1D ODE confirm our 2D core to 10+ digits?} Paper~IV observed empirically that covariant gauge flips the sign of the 5D static RN--$\AdS_5$ $U(1)$ zero-mode eigenvalue. In 4D RN--$\AdS_4$, the exact $\AdS_2 \times S^2$ geometry allows a complete closed-form derivation of both the sign flip and its extension to rotating KN--$\AdS_4$.
+  \item \textbf{Does exact holonomy-shifted Bose--Fermi pairing hold on the 4D complexified finite-$T_H$ CCMM supersymmetric saddle?} Paper~III~\cite{Rosero2026c} solved the 4D gravitino only on the real near-BPS slice, where finite $T_H$ explicitly breaks supersymmetry. Elevating 4D KN--$\AdS_4$ to the exact complexified finite-$T_H$ supersymmetric saddle of~\cite{CaboBizet2018,Cassani2019} enables global Killing spinors, an explicit non-circular linearized local-SUSY map $S_{\epsilon_-}$, and direct verification of integer-by-integer $T_H^0$ index cancellation.
+  \item \textbf{Can the 4D $\mathrm{SL}(2,\mathbb{R})$ and $U(1)$ slopes and the $U(1)^2 \to U(1)_R$ reduction be derived with zero free parameters?} Computing the classical 4D NHEG/BHIT perturbation integrals and the $2\times 2$ grand-canonical susceptibility matrix $\chi_{IJ}$ unifies 4D 1/4-BPS KN--$\AdS_4$ with 5D 1/16-BPS CCLP~\cite{Rosero2026d} in one analytic framework.
+\end{enumerate}
+
+All results reported here are framed strictly as reproducible symbolic and numerical findings open to independent peer critique, with every numerical figure traceable verbatim to archived JSON datasets verified by a standalone 5-gate harness (\code{p5_00}--\code{p5_04}, \texttt{reproduce\_all.sh -{}-verify-fast}).
+
+% ==============================================================================
+\section{Exact 4D DeWitt-Metric Two-Parameter Covariant $R_\xi$ Operator}
+\label{sec:dewitt_4d}
+% ==============================================================================
+\subsection{Action, Horizon-Factored Carter Geometry, and Analytical Operator Composition}
+The bosonic sector of minimal 4D $\mathcal{N}=2$ gauged supergravity with $\AdS_4$ coupling $g = 1/L$ (setting $L=1$ for $\AdS_4$ and $L=\infty$ for asymptotically flat Kerr) is governed by the Euclidean Einstein--Maxwell--$\Lambda$ action~\cite{Kostelecky1996,Caldarelli1999}
+\begin{equation}
+  I_E = -\frac{1}{16\pi G_4}\int \dd^4 x\,\sqrt{g}\,\bigl(R + 6 g^2 - F_{ab} F^{ab}\bigr),
+  \label{eq:4d_action}
+\end{equation}
+yielding the trace-reversed Einstein and Maxwell equations
+\begin{equation}
+  R_{ab} + 3 g^2 \eta_{ab} - 2\!\left(F_{ac} F_b{}^c - \frac{1}{4}\eta_{ab} F_{cd} F^{cd}\right) = 0,
+  \qquad \nabla_a F^{ab} = 0.
+  \label{eq:4d_eom}
+\end{equation}
+In Carter Boyer--Lindquist coordinates $(\tau, r, u=\cos\theta, \tilde{\phi})$~\cite{Carter1968} with co-rotating angle $\tilde{\phi} = \phi - \ii\Omega_H^{\mathrm{co}}\tau$ ($\Omega_H^{\mathrm{co}} = a\Xi/(r_+^2 + a^2)$, $\Xi = 1 - a^2 g^2$), $\Sigma = r^2 + a^2 u^2$, $\Delta_u = (1-u^2)(1 - a^2 g^2 u^2)$, and mass $2M = [(r_+^2 + a^2)(1 + r_+^2 g^2) + q^2]/r_+$, near-horizon floating-point cancellation at $u_{\mathrm{rad}} = r - r_+ \ll r_+$ is eliminated identically by factoring $\Delta_r(r_+ + u_{\mathrm{rad}})$ and the co-rotating shift $C(r)$ analytically around $r_+$:
+\begin{align}
+  \Delta_r(r_+ + u_{\mathrm{rad}}) &= u_{\mathrm{rad}}\!\left[\Delta_r'(r_+) + \bigl(1 + (a^2 + 6 r_+^2)g^2\bigr) u_{\mathrm{rad}} + 4 r_+ g^2 u_{\mathrm{rad}}^2 + g^2 u_{\mathrm{rad}}^3\right], \label{eq:factored_dr}\\
+  C(r_+ + u_{\mathrm{rad}}) &= \frac{\ii a}{r_+^2 + a^2}\,u_{\mathrm{rad}}(2 r_+ + u_{\mathrm{rad}}), \label{eq:factored_C}
+\end{align}
+where $\Delta_r'(r_+) = [r_+^2(1 + 3 r_+^2 g^2) - a^2(1 - r_+^2 g^2) - q^2]/r_+ = 2\kappa(r_+^2 + a^2)$ and $T_H = \kappa/(2\pi)$. All spin connections, Riemann/Ricci tensors, and covariant derivatives of $F_{ab}$ are evaluated to machine precision without finite differences via holomorphic \code{ComplexDual} / \code{ComplexJet2} automatic differentiation, supporting real $(r_+, a, q)$ and complexified CCMM saddles identically.
+
+In orthonormal Carter tetrad variables $\Phi = (h_{ab}, \tilde{a}_c)^T$ (14 components: 10 symmetric metric perturbations $h_{ab}$ and 4 canonically rescaled Maxwell perturbations $\tilde{a}_c = 2\sqrt{2}\,\delta A_c$), the exact 4D DeWitt supermetric is
+\begin{equation}
+  \GDW^{abcd} = \frac{1}{2}\bigl(\delta^{ac}\delta^{bd} + \delta^{ad}\delta^{bc} - \delta^{ab}\delta^{cd}\bigr),
+  \qquad
+  \GDW = \mathrm{diag}\bigl(\GDW^{(10)},\, I_4\bigr),
+  \label{eq:dewitt_4d}
+\end{equation}
+with $\GDW^{-1} = \GDW$ in $D=4$ (exact trace involution $h_{ab} \mapsto \bar{h}_{ab} = h_{ab} - \frac{1}{2}\delta_{ab} h$) and Gibbons--Hawking--Perry (GHP) conformal-factor rotation~\cite{Gibbons1978} encoded automatically in the indefinite conformal eigenvalue $-1$ of $\GDW^{(10)}$. Infinitesimal diffeomorphisms $\xi_a$ and $U(1)$ gauge transformations $\tilde{\lambda} = 2\sqrt{2}\,\lambda$ act via the lifted gauge generator $G_{\mathrm{lift}}: (\xi_a, \tilde{\lambda}) \mapsto \Phi$,
+\begin{equation}
+  \bigl(G_{\mathrm{lift}}\chi\bigr)_{ab} = \nabla_a \xi_b + \nabla_b \xi_a,
+  \qquad
+  \bigl(G_{\mathrm{lift}}\chi\bigr)_b = \nabla_b \tilde{\lambda} + 2\sqrt{2}\,F_{cb}\,\xi^c.
+  \label{eq:glift_4d}
+\end{equation}
+Taking the exact $\GDW$-adjoint of $G_{\mathrm{lift}}$ with respect to the gauge-parameter metric $M_5 = \mathrm{diag}(2 I_4, 1)$ fixes the unique DeWitt-orthogonal covariant gauge-fixing functional $B_{\mathrm{cov}} = -M_5^{-1} G_{\mathrm{lift}}^\dagger \GDW$:
+\begin{equation}
+  \bigl(B_{\mathrm{cov}}\Phi\bigr)_b = \nabla^c \bar{h}_{cb} - \sqrt{2}\,F_{bc}\,\tilde{a}^c,
+  \qquad
+  \bigl(B_{\mathrm{cov}}\Phi\bigr)_4 = \nabla^c \tilde{a}_c.
+  \label{eq:bcov_4d}
+\end{equation}
+In contrast, decoupled harmonic+Lorenz gauge fixing $B_{\mathrm{dec}} = (\nabla^c\bar{h}_{cb}, \nabla^c\tilde{a}_c)$ omits the $-\sqrt{2}\,F_{bc}\tilde{a}^c$ term and breaks DeWitt orthogonality whenever $F_{ab} \neq 0$. Defining the gauge-invariant physical Hessian $\Lphys = \GDW \mathcal{O}_{\mathrm{phys}}$ and two-parameter gauge weight $\Xi_5 = \mathrm{diag}(\xi_g I_4, \xi_A)$, the exact two-parameter covariant $R_\xi$ fluctuation operator and its coupled $5\times 5$ Faddeev--Popov ghost operator are
+\begin{align}
+  \Lcov(\xi_g, \xi_A) &= \Lphys - \GDW\, G_{\mathrm{lift}}\,\Xi_5\, B_{\mathrm{cov}},
+  &
+  \mathcal{O}_{\mathrm{cov}}(\xi_g, \xi_A) &= \GDW^{-1}\Lcov = \mathcal{O}_{\mathrm{phys}} - G_{\mathrm{lift}}\,\Xi_5\, B_{\mathrm{cov}},
+  \nonumber\\
+  \mathcal{K}_{\mathrm{cov}} &= -B_{\mathrm{cov}} G_{\mathrm{lift}},
+  \label{eq:lcov_4d}
+\end{align}
+which satisfy the exact algebraic BRST/ghost intertwining identities $\Lphys G_{\mathrm{lift}} = 0$, $\Lcov G_{\mathrm{lift}} = \GDW G_{\mathrm{lift}} \Xi_5 \mathcal{K}_{\mathrm{cov}}$, and $B_{\mathrm{cov}} \Ocov = \mathcal{K}_{\mathrm{cov}} \Xi_5 B_{\mathrm{cov}}$ for arbitrary $(\xi_g, \xi_A) \in \mathbb{C}^2$.
+
+Two numerical engineering upgrades over Paper~II~\cite{Rosero2026b} eliminate all UV and horizon discretization errors:
+\begin{enumerate}
+  \item \textbf{Exact Analytical 2D Operator Composition:} Rather than multiplying discrete collocation matrices $G_{\mathrm{lift}}^{\mathrm{disc}} B_{\mathrm{cov}}^{\mathrm{disc}}$ (which introduces boundary truncation errors because $D_{1,\mathrm{od}} D_{1,\mathrm{ev}} \neq D_{2,\mathrm{ev}}$ at compactified boundaries), every second-order product $(A_r\partial_r + A_u\partial_u + A_0)(B_r\partial_r + B_u\partial_u + B_0)$ is composed \emph{analytically pointwise} via \code{ComplexDual} derivatives of $(B_r, B_u, B_0)$ into exact coefficient blocks $(C_{rr}, C_{ru}, C_{uu}, C_r, C_u, C_0)$.
+  \item \textbf{Normalizable $\AdS_4$ Maxwell UV Compactification:} In radial compactification $r = r_+ + \sigma_r r_+ y^2/(1-y^2)$ ($y \in [0,1)$), an orthonormal electric component scales as $\tilde{a}_{\hat{0}} = \delta A_\tau/\sqrt{f} \sim \delta A_\tau(\infty)/r = O(1-y^2)$. A naive Dirichlet condition $\tilde{a}_{\hat{c}}(y=1)=0$ therefore leaves non-normalizable chemical-potential sources $\delta A_\tau(\infty) \neq 0$ unconstrained and generates spurious $\lambda \approx 0$ modes. Multiplying the radial basis by an extra $(1-y^2)$ envelope enforces normalizable $O(1/r^2)$ $\AdS_4$ decay $\delta A_\mu(\infty) = 0$ identically.
+\end{enumerate}
+
+\subsection{Gate P5-00 and P5-01 Oracles and 10--12 Digit Zero-Shared-Code Validation}
+To eliminate shared-bug self-consistency, Gate~P5-01 implements a completely independent 6-component s-wave 1D radial ODE solver for static 4D Reissner--Nordstr\"om--$\AdS_4$ ($a=0$, zero imports from the 2D geometry or operator core). Table~\ref{tab:oracles_1d2d} reports all background equation residuals, all seven 2D and 1D algebraic oracles (1A--1E), and direct 1D-vs.-2D eigenvalue comparisons on an identical compactified radial grid ($N_y = 56, \sigma_r = 0.05, r_+ = 0.50, T_H = 10^{-3}$), achieving \textbf{9--12 significant digits} of agreement ($4.45\times 10^{-12}$ on the $n_\tau = 2$ $\mathrm{SL}(2,\mathbb{R})$ mode and $8.02\times 10^{-10}$--$5.63\times 10^{-9}$ across all three $U(1)$ benchmarks).
+
+\begin{table}[t]
+\centering
+\caption{Gate~P5-00 (2D core) and Gate~P5-01 (zero-shared-code 1D ODE) verification ledger: background field equations, all seven DeWitt $R_\xi$ algebraic oracles ($\xi_g=0.4, \xi_A=2.5$), and 9--12 digit 1D-vs.-2D static RN--$\AdS_4$ eigenvalue parity ($r_+=0.50, T_H=10^{-3}, N_y=56, \sigma_r=0.05$).}
+\label{tab:oracles_1d2d}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Audit Test} & \textbf{Quantity / Sector} & \textbf{Measured Value} & \textbf{Status} \\
+\midrule
+P5-00 EOM & Flat Kerr ($\chi=0.985$) Ein / Max & $6.94\times 10^{-17}$ / $0$ & Exact \\
+P5-00 EOM & Generic KN--$\AdS_4$ Ein / Max / Bian & $1.89\times 10^{-15}$ / $3.33\times 10^{-16}$ / $1.11\times 10^{-16}$ & Exact \\
+P5-00 EOM & Near-horizon ($u_{\mathrm{rad}}=10^{-9}, T_H=10^{-4}$) & $7.78\times 10^{-11}$ / $1.25\times 10^{-13}$ / $8.88\times 10^{-16}$ & Factored \\
+P5-00 EOM & Complex CCMM saddle ($T_H=10^{-3}$) & $2.11\times 10^{-15}$ / $4.44\times 10^{-16}$ / $8.33\times 10^{-17}$ & Exact \\
+\midrule
+P5-00 2D ($28^2$) & 1A / 1B (phys, cov) & $1.16\times 10^{-12}$ / $1.66\times 10^{-15},\, 5.40\times 10^{-16}$ & Pass \\
+P5-00 2D ($28^2$) & 1C / 1D / 1D0 / 1E & $1.55\times 10^{-12}$ / $4.00\times 10^{-12}$ / $1.26\times 10^{-12}$ / $1.01\times 10^{-14}$ & Pass \\
+P5-01 1D (0 shared) & 1A / 1B (phys, cov) & $2.18\times 10^{-13}$ / $5.22\times 10^{-15},\, 3.07\times 10^{-15}$ & Pass \\
+P5-01 1D (0 shared) & 1C / 1D / 1D0 / 1E & $5.02\times 10^{-13}$ / $5.88\times 10^{-12}$ / $2.96\times 10^{-12}$ / $8.84\times 10^{-16}$ & Pass \\
+\midrule
+P5-01 1D vs.\ 2D & $n_\tau=2$ cov $\mathrm{SL}(2,\mathbb{R})$ & 1D $+0.0502014588845$ vs.\ 2D $+0.0502014588843$ & $4.45\times 10^{-12}$ \\
+P5-01 1D vs.\ 2D & $n_\tau=2$ cov $U(1)_{\mathrm{EM}}$ & 1D $-0.0359173340858$ vs.\ 2D $-0.0359173340570$ & $8.02\times 10^{-10}$ \\
+P5-01 1D vs.\ 2D & $n_\tau=1$ dec $U(1)_{\mathrm{EM}}$ & 1D $+0.0382464092310$ vs.\ 2D $+0.0382464092640$ & $8.64\times 10^{-10}$ \\
+P5-01 1D vs.\ 2D & $n_\tau=1$ cov $U(1)_{\mathrm{EM}}$ & 1D $-0.0200057307312$ vs.\ 2D $-0.0200057306186$ & $5.63\times 10^{-9}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% ==============================================================================
+\section{Cross-Dimensional $\PT$-EP Audit: 4D Survival vs.\ 5D Falsification, and Falsification of Paper~II's 1/4-BPS Termination}
+\label{sec:ptep}
+% ==============================================================================
+\subsection{Vacuum Flat 4D Kerr and Vacuum 4D Kerr--$\AdS_4$ ($F_{ab} = 0$)}
+For pure vacuum backgrounds ($q=0, F_{ab}=0$), $B_{\mathrm{cov}}$ reduces identically to the harmonic gauge functional $B_{\mathrm{dec}}$, and the gravitational fluctuation sector decouples cleanly from Maxwell fluctuations ($a_{\mathrm{frac}} < 10^{-10}$). Varying the gravitational gauge parameter $\xi_g \in \{0.4, 0.7, 1.0, 1.6, 2.5\}$ (a $6.25\times$ sweep, $+525\%$ from $0.4$ to $2.5$) in $\Ocov(\xi_g, 1)$ confirms that both vacuum 4D $\PT$-EPs discovered in Paper~I~\cite{Rosero2026a} are genuine, strictly gauge-invariant Jordan branch points:
+\begin{itemize}
+  \item \textbf{Asymptotically flat 4D Kerr ($L=\infty, M=1, n_\tau=1$):} On the pre-EP side ($\chi = 0.9870$), the colliding real pair ($\lambda_1 = -0.07333004, \lambda_2 = -0.23148588$) is invariant across all five $\xi_g$ values to relative spread $3.81\times 10^{-8}$ ($B_{\mathrm{res}} = 1.1\times 10^{-6}$). On the post-EP side ($\chi = 0.9850$), the complex-conjugate pair $\lambda = -0.11251353 \pm 0.07733059\ii$ is invariant to \textbf{$9.43\times 10^{-9}$} (nearly 9 significant digits, $B_{\mathrm{res}} = 9.7\times 10^{-8}$). Approaching the coalescence across $\chi \in [0.98500, 0.98604]$, $(\mathrm{Im}\,\lambda)^2$ vanishes linearly in $(\chi_{\mathrm{EP}} - \chi)$ ($\chi_{\mathrm{EP}} = 0.986104, R^2 = 0.99899$), while the exact scale-invariant biorthogonal Petermann factor~\cite{Petermann1979}
+  \begin{equation}
+    K_{\mathrm{Pet}} = \frac{\|B^{1/2} v_L\|_2\,\|B^{1/2} v_R\|_2}{|v_L^T B v_R|}
+    \label{eq:petermann}
+  \end{equation}
+  diverges as $K_{\mathrm{Pet}} = 74.92 \to 92.52 \to 121.66 \to 173.88 \to 350.96$ with the exact square-root branch-point invariant $K_{\mathrm{Pet}}|\mathrm{Im}\,\lambda| = 5.793 \to 5.821$ constant to better than $0.5\%$.
+  \item \textbf{Vacuum 4D Kerr--$\AdS_4$ ($q=0, r_+/L=0.50, n_\tau=1$):} The $n_\tau=1$ $\PT$-EP sits at $T_{\mathrm{EP}}(0) = 0.017800$ ($a = 0.6893$). Across $\xi_g \in [0.4, 2.5]$, the pre-EP real mode ($T_H=0.0176, \lambda = -2.619017$) has relative spread $2.13\times 10^{-4}$ ($B_{\mathrm{res}} = 5.4\times 10^{-4}$) and the post-EP complex pair ($T_H=0.0180, \lambda = -3.195828 \pm 0.701431\ii$) has spread $1.36\times 10^{-4}$ ($B_{\mathrm{res}} = 4.8\times 10^{-4}$).
+\end{itemize}
+
+\subsection{Charged 4D KN--$\AdS_4$: Genuine Survival AND Falsification of Paper~II's 1/4-BPS Termination}
+Turning on electric charge $q > 0$ at fixed $r_+/L = 0.50, n_\tau = 1$ exposes a striking divergence between Paper~II's decoupled gauge $\Odec$ and the exact DeWitt-covariant operator $\Ocov(\xi_g, \xi_A)$ (Table~\ref{tab:ptep_phase} and Fig.~\ref{fig:master}(a)). Two headline conclusions emerge simultaneously:
+\begin{enumerate}
+  \item \textbf{Genuine 4D Survival (Contrasting with 5D Paper~IV):} Unlike the 5D $n_\tau = 3$ bubble of Paper~IV---which disappeared completely in $\Ocov$---the 4D charged KN--$\AdS_4$ $\PT$-EP \textbf{survives} as a strictly gauge-invariant physical Jordan branch point. Right at the 1/4-BPS charge $q = 0.625$ ($T_H = 0.00522$), the complex-conjugate pair $\lambda = -2.008909 \pm 0.840843\ii$ ($a_{\mathrm{frac}} = 0.4214, B_{\mathrm{res}} = 1.8\times 10^{-3}$) varies by only \textbf{$2.16\times 10^{-4}$} across all five corners of $(\xi_g, \xi_A) \in [0.4, 2.5]^2$. Approaching $T_{\mathrm{EP}}^{\mathrm{cov}}(0.625)$ across $T_H \in [0.004835, 0.005315]$ yields textbook square-root monodromy $(\mathrm{Im}\,\lambda)^2 = c\,(T_H - T_{\mathrm{EP}})$ with $T_{\mathrm{EP}}^{\mathrm{fit}} = 0.004811$, $R^2 = 0.99973$, and diverging Petermann factor $K_{\mathrm{Pet}} = 71.31 \to 98.23 \to 139.84 \to 215.05 \to 339.05$ ($K_{\mathrm{Pet}}|\mathrm{Im}\,\lambda| = 66.26 \to 64.93$).
+  \item \textbf{Falsification of Paper~II's 1/4-BPS Termination at $q_{\mathrm{BPS}} = 0.625$:} In decoupled gauge $\Odec$, omitting $-\sqrt{2}\,F_{bc}\tilde{a}^c$ from $B_{\mathrm{cov}}$ and $2\sqrt{2}\,F_{cb}\xi^c$ from $G_{\mathrm{lift}}$ artificially depresses $T_{\mathrm{EP}}^{\mathrm{dec}}(q)$ by $+6.7\%$ at $q=0.400$, $+31.0\%$ at $q=0.550$, $+73.3\%$ at $q=0.605$, and drives $T_{\mathrm{EP}}^{\mathrm{dec}} \to 0$ precisely at $q = 0.625$---producing Paper~II's apparent coincidence between the $\PT$-EP boundary and the 1/4-BPS locus~\cite{Rosero2026b}. In exact covariant gauge, $T_{\mathrm{EP}}^{\mathrm{cov}}(q)$ peaks slightly above its vacuum value at $q = 0.200$ ($0.017864$), passes smoothly right through $q_{\mathrm{BPS}} = 0.625$ at $T_{\mathrm{EP}}^{\mathrm{cov}} = 0.004815$, and drops to $T_H = 0$ only inside the sub-BPS window near $q_c^{\mathrm{cov}} \approx 0.648$ ($0.002859$ at $q=0.635$, $0.001775$ at $q=0.640$, $0.000905$ at $q=0.644$, $0.000506$ at $q=0.646$).
+  \item \textbf{Continuous Extremal Complex Phase into Static RN--$\AdS_4$ ($a = 0$):} For $q \in (q_c^{\mathrm{cov}}, q_{\max}]$ ($q_{\max} = \sqrt{7}/4 \approx 0.66144$ at $r_+=0.50$), the $\PT$-broken complex-conjugate pair extends all the way down to $T_H \to 0$: at $T_H = 10^{-3}$, it flows smoothly across $q = 0.650$ ($a = 0.1333$: $-1.6968 \pm 2.1462\ii$), $q = 0.656$ ($a = 0.0860$: $-1.1035 \pm 2.9586\ii$), and $q = 0.660$ ($a = 0.0209$: $-0.6703 \pm 3.4044\ii$) directly into the static RN--$\AdS_4$ complex pair independently verified in our zero-shared-code 1D ODE ($a=0, q=0.66025$: $\lambda = -0.64201 \pm 3.43974\ii$, $a_{\mathrm{frac}} = 0.435$, 5-corner $(\xi_g, \xi_A)$ spread \textbf{$7.47\times 10^{-6}$}, $B_{\mathrm{res}} = 7.5\times 10^{-4}$). Physically, in Euclidean signature a real electric field $F_{01} = \ii q/r^2$ is \emph{itself} an anti-Hermitian $\PT$-symmetric graviton--photon coupling (even at $a=0$!), so removing rotation does not restore Hermiticity of the coupled 4D operator.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Gate~P5-02 cross-dimensional $\PT$-EP audit: 5-value/5-corner $R_\xi$ gauge invariance, monodromy $R^2$, Petermann divergence, and full KN--$\AdS_4$ phase boundary comparison $T_{\mathrm{EP}}^{\mathrm{cov}}(q)$ vs.\ Paper~II's decoupled $T_{\mathrm{EP}}^{\mathrm{dec}}(q)$ at $r_+/L = 0.50, n_\tau = 1$.}
+\label{tab:ptep_phase}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Background / $q$} & $T_{\mathrm{EP}}^{\mathrm{cov}}$ & $T_{\mathrm{EP}}^{\mathrm{dec}}$ & \textbf{Shift} & $a_{\mathrm{EP}}^{\mathrm{cov}}$ & $a_{\mathrm{frac}}$ & \textbf{5-corner $R_\xi$} & \textbf{Monodromy / $K_{\mathrm{Pet}}$} \\
+\midrule
+Flat Kerr ($\chi=0.9850$) & \multicolumn{3}{c}{$\chi_{\mathrm{EP}} = 0.986104$ (post-EP)} & $0.9850$ & $0.000$ & $9.43\times 10^{-9}$ & $R^2=0.99899$, $74.9\to 351.0$ \\
+Flat Kerr ($\chi=0.9870$)  & \multicolumn{3}{c}{real: $-0.07333, -0.23149$} & $0.9870$ & $0.000$ & $3.81\times 10^{-8}$ & $B_{\mathrm{res}}=1.1\times 10^{-6}$ \\
+\midrule
+KN--$\AdS_4$, $q=0.000$ & $0.017800$ & $0.017800$ & $+0.0\%$ & $0.6893$ & $0.000$ & $1.36\times 10^{-4}$ & post-EP $T=0.0180$ \\
+KN--$\AdS_4$, $q=0.200$ & $0.017864$ & $0.017786$ & $+0.4\%$ & $0.6546$ & $0.043$ & --- & $B_{\mathrm{res}}=1.1\times 10^{-3}$ \\
+KN--$\AdS_4$, $q=0.400$ & $0.017110$ & $0.016040$ & $+6.7\%$ & $0.5406$ & $0.162$ & --- & $B_{\mathrm{res}}=8.2\times 10^{-4}$ \\
+KN--$\AdS_4$, $q=0.550$ & $0.012757$ & $0.009738$ & $+31.0\%$ & $0.3721$ & $0.302$ & --- & $B_{\mathrm{res}}=6.2\times 10^{-4}$ \\
+KN--$\AdS_4$, $q=0.605$ & $0.007864$ & $0.004537$ & $+73.3\%$ & $0.2719$ & $0.380$ & --- & $B_{\mathrm{res}}=4.9\times 10^{-4}$ \\
+\textbf{KN--$\AdS_4$, $q=0.625$ (BPS)} & $\mathbf{0.004815}$ & $\mathbf{0.000000}$ & \textbf{Fals.} & $0.2245$ & $0.422$ & $\mathbf{2.16\times 10^{-4}}$ & $R^2=0.99973$, $71.3\to 339.1$ \\
+KN--$\AdS_4$, $q=0.635$ & $0.002859$ & $0$ & --- & $0.1969$ & $0.447$ & --- & $B_{\mathrm{res}}=2.5\times 10^{-3}$ \\
+KN--$\AdS_4$, $q=0.640$ & $0.001775$ & $0$ & --- & $0.1816$ & $0.459$ & --- & $B_{\mathrm{res}}=1.1\times 10^{-2}$ \\
+KN--$\AdS_4$, $q=0.644$ & $0.000905$ & $0$ & --- & $0.1681$ & $0.466$ & --- & $B_{\mathrm{res}}=1.0\times 10^{-2}$ \\
+KN--$\AdS_4$, $q=0.646$ & $0.000506$ & $0$ & --- & $0.1605$ & $0.466$ & --- & $B_{\mathrm{res}}=9.5\times 10^{-3}$ \\
+RN--$\AdS_4$, $q=0.66025$ & \multicolumn{3}{c}{complex: $-0.64201\pm 3.43974\ii$} & $0.0000$ & $0.435$ & $\mathbf{7.47\times 10^{-6}}$ & 1D ODE ($B=7.5\times 10^{-4}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Euclidean Electric Bilinear-Norm Sign-Flip Theorem and Spin-$a$ Null Surface}
+\label{sec:norm_flip}
+% ==============================================================================
+\subsection{Exact $\AdS_2 \times S^2$ Closed-Form Derivation}
+On extremal static 4D Reissner--Nordstr\"om--$\AdS_4$ ($a=0, q_*^2 = r_+^2(1 + 3 r_+^2)$), the near-horizon geometry is $\AdS_2 \times S^2$ with radii $L_2^2 = r_+^2 / (1 + 6 r_+^2)$ and $r_+$, and constant Euclidean electric field $F_{01} = \ii E_0$ where $E_0 = q_*/r_+^2$ satisfies $E_0^2 r_+^2 = 1 + 3 r_+^2$. In decoupled gauge $B_{\mathrm{dec}} = 0$, the $U(1)_{\mathrm{EM}}$ zero mode of frequency $n \ge 1$ is purely electromagnetic, $\Phi_{\mathrm{dec}} = (0, \tilde{a}_{\mathrm{dec}})$ with $\tilde{a}_{\mathrm{dec}, c} = \nabla_c \Lambda_n$ ($\nabla^2 \Lambda_n = 0$ on $\AdS_2$). Because $B_{\mathrm{cov}}\Phi_{\mathrm{dec}} = (-\sqrt{2}\,F_{bc}\tilde{a}_{\mathrm{dec}}^c, 0) \neq 0$, projecting $\Phi_{\mathrm{dec}}$ onto the exact covariant gauge slice $B_{\mathrm{cov}}\Phi_{\mathrm{cov}} = 0$ requires adding a lifted diffeomorphism $\Phi_{\mathrm{cov}} = \Phi_{\mathrm{dec}} + G_{\mathrm{lift}}(\xi, 0)$ solving
+\begin{equation}
+  -\mathcal{K}_{\mathrm{cov}, b}{}^c \xi_c = \bigl(\nabla^2\xi_b + R_b{}^c \xi_c + 4 F_{bd} F^{dc} \xi_c\bigr) = \sqrt{2}\,F_{bc}\nabla^c\Lambda_n.
+  \label{eq:ads2_proj}
+\end{equation}
+Using $R_{ab} = -L_2^{-2} g_{ab}$ and $4 F_{bd} F^{dc} = 4 E_0^2 \delta_b{}^c$ on $\AdS_2$, the divergence-free ansatz $\xi_b = \alpha\,\epsilon_{bc}\nabla^c\Lambda_n$ obeys $\nabla^2\xi_b = -R_b{}^c \xi_c = +L_2^{-2}\xi_b$, so the bracketed operator in~\eqref{eq:ads2_proj} acts algebraically with the remarkable exact $\AdS_2 \times S^2$ cancellation
+\begin{equation}
+  4 E_0^2 - \frac{2}{L_2^2} = \frac{4(1+3r_+^2) - 2(1+6r_+^2)}{r_+^2} = +\frac{2}{r_+^2} \quad \Longrightarrow \quad \xi_b = \frac{\ii}{\sqrt{2}}\,E_0 r_+^2\,\epsilon_{bc}\nabla^c \Lambda_n.
+  \label{eq:xi_exact}
+\end{equation}
+Substituting~\eqref{eq:xi_exact} into $\Phi_{\mathrm{cov}} = (2\nabla_{(a}\xi_{b)},\; \tilde{a}_{\mathrm{dec}, b} + 2\sqrt{2}\,F_{cb}\xi^c)$ yields exact analytical ratios:
+\begin{align}
+  \tilde{a}_{\mathrm{cov}, b} &= \bigl(1 - 2 E_0^2 r_+^2\bigr)\tilde{a}_{\mathrm{dec}, b} = -(1 + 6 r_+^2)\,\tilde{a}_{\mathrm{dec}, b} = -\frac{r_+^2}{L_2^2}\,\tilde{a}_{\mathrm{dec}, b}, \label{eq:a_rescale}\\
+  \int |h_{\mathrm{cov}}|^2 &= 2(1+6r_+^2)(1+3r_+^2)\int |\tilde{a}_{\mathrm{dec}}|^2, \qquad \int |\tilde{a}_{\mathrm{cov}}|^2 = (1+6r_+^2)^2 \int |\tilde{a}_{\mathrm{dec}}|^2.
+\end{align}
+Because $h_{\mathrm{cov}} = 2\nabla_{(a}\xi_{b)}$ carries a factor of $\ii$ relative to $\tilde{a}_{\mathrm{cov}}$, the $S_{\mathrm{dual}}$-bilinear DeWitt norm of $\Phi_{\mathrm{cov}}$ (in which $\tilde{a}$ enters with negative bilinear sign $-|\tilde{a}|^2$ and traceless $h$ enters with $+|h|^2$) evaluates to
+\begin{align}
+  \langle \Phi_{\mathrm{cov}}, \GDW \Phi_{\mathrm{cov}}\rangle_{\mathrm{bil}}
+  &= \bigl[2(1+6r_+^2)(1+3r_+^2) - (1+6r_+^2)^2\bigr]\int |\tilde{a}_{\mathrm{dec}}|^2 \nonumber\\
+  &= +(1+6r_+^2)\int |\tilde{a}_{\mathrm{dec}}|^2 = -\frac{r_+^2}{L_2^2}\,\langle \Phi_{\mathrm{dec}}, \GDW \Phi_{\mathrm{dec}}\rangle_{\mathrm{bil}}.
+  \label{eq:norm_flip}
+\end{align}
+Since $I_{\mathrm{phys}}^{(2)} = \langle \Phi, \Lphys\Phi\rangle_{\mathrm{bil}}$ is strictly invariant under $\Phi_{\mathrm{dec}} \mapsto \Phi_{\mathrm{dec}} + G_{\mathrm{lift}}(\xi, 0)$ (Oracle~1A!), dividing $I_{\mathrm{phys}}^{(2)}$ by~\eqref{eq:norm_flip} proves the exact zero-parameter \textbf{4D Euclidean Electric Bilinear-Norm Sign-Flip Theorem}:
+\begin{equation}
+  \frac{\lambda_n^{\mathrm{DEC}}}{T_H} = +\frac{2\pi |n|(1+6r_+^2)}{3 r_+^3} = |n|\frac{2\pi^2}{S_*}\chi_{QQ}, \qquad
+  \frac{\lambda_n^{\mathrm{COV}}}{T_H} = -\frac{2\pi |n|}{3 r_+^3} = -\frac{L_2^2}{r_+^2}\,\frac{\lambda_n^{\mathrm{DEC}}}{T_H},
+  \label{eq:norm_flip_slopes}
+\end{equation}
+together with the exact eigenvector diagnostics
+\begin{equation}
+  a_{\mathrm{frac}}^{\mathrm{cov}} = \frac{1+6r_+^2}{3+12r_+^2}, \qquad
+  \langle\mathrm{DW}\rangle_{\mathrm{norm}}^{\mathrm{cov}} \equiv \frac{\langle\Phi_{\mathrm{cov}}, \GDW\Phi_{\mathrm{cov}}\rangle_{\mathrm{bil}}}{\|h\|^2 + \|\tilde{a}\|^2} = \frac{1}{3+12r_+^2}, \qquad
+  \frac{\lambda_n^{\mathrm{ten}}}{T_H} = \frac{4\pi n}{r_+}.
+  \label{eq:norm_flip_diag}
+\end{equation}
+Crucially, because the norm rescaling factor $-r_+^2/L_2^2 = -(1+6r_+^2)$ is strictly independent of $T_H$ and cancels identically against the matching ratio of the Faddeev--Popov ghost determinants $\mathcal{K}_{\mathrm{cov}}/\mathcal{K}_{\mathrm{dec}} = -L_2^2/r_+^2$, the physical one-loop logarithmic scaling $+\ln T_H$ per $U(1)$ mode is 100\% gauge-invariant! Table~\ref{tab:norm_flip} and Fig.~\ref{fig:master}(b) verify~\eqref{eq:norm_flip_slopes}--\eqref{eq:norm_flip_diag} across four radii $r_+ \in \{0.40, 0.50, 0.80, 1.20\}$ (spanning a $27\times$ range in $1/r_+^3$) and down to $T_H = 3\times 10^{-5}$ ($0.005\%$ on spin-2, $0.092\%$ on decoupled $U(1)$, $0.58\%$ on covariant $U(1)$).
+
+\begin{table}[t]
+\centering
+\caption{Gate~P5-01 zero-shared-code 1D ODE verification of the Euclidean Electric Bilinear-Norm Sign-Flip Theorem~\eqref{eq:norm_flip_slopes}--\eqref{eq:norm_flip_diag} across four radii ($T_H = 10^{-4}$) and low-$T_H$ convergence at $r_+ = 0.50$ (exact analytic values in parentheses).}
+\label{tab:norm_flip}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Static RN--$\AdS_4$} & $\lambda_2^{\mathrm{ten}}/T_H$ & $\lambda_1^{\mathrm{DEC}}/T_H$ & $\lambda_1^{\mathrm{COV}}/T_H$ & $\lambda_1^{\mathrm{COV}}/\lambda_1^{\mathrm{DEC}}$ & $a_{\mathrm{frac}}^{\mathrm{cov}}$ & $\langle\mathrm{DW}\rangle_{\mathrm{norm}}^{\mathrm{cov}}$ \\
+\midrule
+$r_+=0.40, T_H=10^{-4}$ & $62.824$ ($62.832$) & $+63.27$ ($+64.14$) & $-33.00$ ($-32.72$) & $-0.5216$ ($-0.5102$) & $0.4043$ ($0.3984$) & $+0.1764$ ($+0.2033$) \\
+$r_+=0.50, T_H=10^{-4}$ & $50.259$ ($50.265$) & $+41.46$ ($+41.89$) & $-16.65$ ($-16.76$) & $-0.4016$ ($-0.4000$) & $0.4183$ ($0.4167$) & $+0.1611$ ($+0.1667$) \\
+$r_+=0.80, T_H=10^{-4}$ & $31.412$ ($31.416$) & $+19.68$ ($+19.80$) & $-4.052$ ($-4.091$) & $-0.2059$ ($-0.2066$) & $0.4543$ ($0.4532$) & $+0.0900$ ($+0.0936$) \\
+$r_+=1.20, T_H=10^{-4}$ & $20.936$ ($20.944$) & $+11.63$ ($+11.68$) & $-1.184$ ($-1.212$) & $-0.1018$ ($-0.1037$) & $0.4763$ ($0.4753$) & $+0.0472$ ($+0.0493$) \\
+\midrule
+$r_+=0.50, 3\times 10^{-3}$ & $50.069$ ($-0.39\%$) & $+32.69$ & $-17.42$ & $-0.5330$ & $0.4384$ & $+0.0976$ \\
+$r_+=0.50, 3\times 10^{-4}$ & $50.246$ ($-0.038\%$) & $+40.68$ & $-16.28$ & $-0.4002$ & $0.4219$ & $+0.1427$ \\
+$r_+=0.50, 3\times 10^{-5}$ & $\mathbf{50.263}$ ($\mathbf{-0.005\%}$) & $\mathbf{+41.85}$ ($\mathbf{-0.092\%}$) & $\mathbf{-16.66}$ ($\mathbf{-0.58\%}$) & $\mathbf{-0.3980}$ & $0.4181$ & $+0.1617$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Spin-$a$ Tracking: Separating the Physical 1/4-BPS Pole from the Bilinear-Norm Null Surface}
+Tracking the $n_\tau = 1$ spectrum continuously across spin $a \in [0.00, 0.32]$ at fixed $r_+ = 0.50, T_H = 10^{-3}$ (Gate~P5-02, Fig.~\ref{fig:master}(b) inset) cleanly separates \textbf{two distinct phenomena}:
+\begin{enumerate}
+  \item \textbf{Physical 1/4-BPS Susceptibility Pole of Mode~2 ($a = 0.25$):} The orthogonal $U(1)$ combination ($v_{\mathrm{div}}$ in Section~\ref{sec:nheg}) diverges through a simple pole right at $a = 0.25$ in \emph{both} gauges (in decoupled gauge: $+89.0 \to +153.1 \to +265.0 \to +300.4 \to -296.8 \to -205.9$ across $a = 0 \to 0.32$), driven by the vanishing inverse susceptibility $1/\chi_{\mathrm{div}} \propto T_H$.
+  \item \textbf{Covariant Bilinear-Norm Null Surface of Mode~1 ($a_{\mathrm{null}} \approx 0.267$):} As spin increases and $q(a)$ decreases, the bilinear DeWitt norm $\langle\Phi_{\mathrm{cov}}, \GDW\Phi_{\mathrm{cov}}\rangle_{\mathrm{norm}}$ of the surviving $U(1)_R$ mode decreases monotonically from $+0.0956$ ($a=0.08$) $\to +0.0713$ ($a=0.16$, 5-corner $(\xi_g,\xi_A)$ spread $3.30\times 10^{-3}$) $\to +0.01205$ at 1/4-BPS ($a=0.25$, converged at $44\times 12$ to $\lambda_1^{\mathrm{COV}}/T_H = -1.167069, B_{\mathrm{res}} = 4.91\times 10^{-5}$) and \textbf{crosses zero smoothly at $a_{\mathrm{null}} \approx 0.267$} ($T_H=10^{-3}$; $+0.0050$ at $a=0.260$, $-0.0010$ at $a=0.268$, $-0.0473$ at $a=0.320$). Because the generalized eigenvalue $\lambda = I_{\mathrm{phys}}^{(2)} / \langle\Phi_{\mathrm{cov}}, \GDW\Phi_{\mathrm{cov}}\rangle_{\mathrm{bil}}$ divides a smooth $O(T_H)$ physical action by a vanishing indefinite bilinear norm, $a_{\mathrm{null}}$ is a pure metric-norm null surface (not a thermodynamic instability); its proximity to $a = 0.25$ ($\langle\mathrm{DW}\rangle \approx 0.012$) explains why the covariant $n_\tau = 1$ eigenvalue is far more sensitive to finite-$T_H$ corrections than the decoupled eigenvalue ($+21.58\,T_H$).
+\end{enumerate}
+
+% ==============================================================================
+\section{Exact 4D Complexified Finite-$T_H$ CCMM Saddle, Non-Circular $S_{\epsilon_-}$ Map, and Holonomy-Shifted Pairing}
+\label{sec:susy}
+% ==============================================================================
+\subsection{Closed-Form Complexified Finite-$T_H$ CCMM Saddle and Global Killing Spinors}
+At finite Hawking temperature $T_H > 0$, exact supersymmetry of 4D KN--$\AdS_4$ in minimal $\mathcal{N}=2$ gauged supergravity is preserved not on the real fixed-$a$ slice, but along the complexified Cabo-Bizet--Cassani--Martelli--Murthy (CCMM) locus~\cite{CaboBizet2018,Cassani2019}
+\begin{equation}
+  q_{\mathrm{SUSY}}(r_+, a) = r_+(1 + a) + \ii\,(r_+^2 - a), \qquad (L=1),
+  \label{eq:ccmm_locus}
+\end{equation}
+which fixes the chemical potentials to satisfy the exact supersymmetric holonomy constraint
+\begin{equation}
+  \beta\bigl(2\Phi_e - \Omega_H L - 1\bigr) = 2\pi\ii.
+  \label{eq:ccmm_constraint}
+\end{equation}
+Solving $T_H(r_+, a, q_{\mathrm{SUSY}}(r_+, a)) = T_{\mathrm{target}} \in \mathbb{R}_{>0}$ for $r_+ \in \mathbb{C}$ at $a = 0.25, T_H = 10^{-3}$ yields $r_+ = 0.5007672081 + 0.0009602141\ii$ and $q = 0.6249973226 + 0.0019671423\ii$, realizing $\beta(2\Phi_e - \Omega_H - 1)/(2\pi\ii) = 1.000000000000 + 2.6\times 10^{-14}\ii$ and satisfying the background Einstein--Maxwell equations to $2.11\times 10^{-15}$ (Gate~P5-00).
+
+On this complex saddle, we assemble the full 2D supercovariant derivative $\Dhat_a = D_a + \ii q_R g A_a + \frac{g}{2}\gamma_a - \frac{\ii q_R}{4} F_{cd}\gamma^{cd}\gamma_a$ on a $16\times 16$ Chebyshev--Lobatto patch $(r, u) \in [1.00, 1.35]\times[0.15, 0.72]$ and extract the smallest singular value (Sub-Gate~4D-SUSY-A):
+\begin{itemize}
+  \item \textbf{Complex CCMM saddle ($T_H = 10^{-3}$):} Both chiral Killing spinors $\epsilon_+$ ($n_\tau = +\frac{1}{2}, m_\phi = +\frac{1}{2}, q_R = -1$) and $\epsilon_-$ ($n_\tau = -\frac{1}{2}, m_\phi = -\frac{1}{2}, q_R = +1$) exist globally with residual $\|\Dhat\epsilon_\pm\| / \|\epsilon_\pm\| = \mathbf{2.618\times 10^{-10}}$ (next singular value $0.9293$).
+  \item \textbf{Real near-1/4-BPS slice ($T_H = 10^{-3}$):} Supersymmetry is explicitly broken by $O(T_H)$, leaving a $7.36\times 10^6\times$ larger residual $\|\Dhat\epsilon_\pm\|/\|\epsilon_\pm\| = 1.927\times 10^{-3}$.
+\end{itemize}
+
+\subsection{Non-Circular Linearized Local-SUSY Map $S_{\epsilon_-}$ (Sub-Gate 4D-SUSY-B)}
+Using the global Killing spinor $\epsilon_-$ extracted by SVD above, we define the linearized local-SUSY map $S_{\epsilon_-}: \psi_+ \mapsto \Phi = (h_{ab}, \tilde{a}_c)$ mapping a gravitino fluctuation at $(n_\tau = +\frac{3}{2}, m_\phi = +\frac{1}{2})$ into the bosonic sector $(n_\tau = +1, m_\phi = 0)$:
+\begin{equation}
+  h_{ab} = \epsilon_-^T C_-\bigl(\gamma_a \psi_{+, b} + \gamma_b \psi_{+, a}\bigr),
+  \qquad
+  \tilde{a}_b = -2\sqrt{2}\ii\,\epsilon_-^T C_-\psi_{+, b},
+  \label{eq:s_map}
+\end{equation}
+where $C_- = \gamma_3\gamma_1\gamma_5$ satisfies $C_- \gamma_a C_-^{-1} = -\gamma_a^T$ and $C_-^T = -C_-$. Sub-Gate~4D-SUSY-B verifies $S_{\epsilon_-}$ on \emph{two} independent, non-circular tests:
+\begin{enumerate}
+  \item \textbf{Gauge-to-gauge intertwining:} For a smooth random spinor $\eta$, $S_{\epsilon_-}(\Dhat^+ \eta)$ reproduces the lifted bosonic diffeomorphism+$U(1)$ transformation $G_{\mathrm{lift}}(\xi_a, \tilde{\lambda})$ with $\xi_a = \epsilon_-^T C_-\gamma_a\eta$, $\tilde{\lambda} = -2\sqrt{2}\ii\,\epsilon_-^T C_-\eta$ to relative error \textbf{$1.560\times 10^{-10}$} (and $\|\Lphys S_{\epsilon_-}(\Dhat^+\eta)\| = 4.83\times 10^{-8}$).
+  \item \textbf{Non-pure-gauge physical on-shell intertwining:} Constructing the exact un-gauge-fixed 4D $\mathcal{N}=2$ physical Rarita--Schwinger operator $\mathcal{R}_a(\psi) = \gamma^{abc} D_b \psi_c - g\gamma^{ab}\psi_b - \ii q_R (F_{ac} + \tilde{F}_{ac}\gamma_5)\psi^c$ (checked first on pure-gauge modes: $\|\mathcal{R}(\Dhat^+\eta)\|/\|\Dhat^+\eta\| = 8.93\times 10^{-7}$), we extract a smooth degree-$\le 9$ on-shell solution $\psi_+^{\mathrm{phys}}$ ($\|\mathcal{R}\psi_+^{\mathrm{phys}}\| = 8.49\times 10^{-10}$) orthogonalized against all pure-gauge $\Dhat^+\eta$ modes ($\mathrm{ng\_frac} = \mathbf{0.9648}$). Its bosonic image $\Phi_{\mathrm{phys}} = S_{\epsilon_-}(\psi_+^{\mathrm{phys}})$ retains $\mathbf{53.67\%}$ non-pure-gauge content relative to $\mathrm{im}(G_{\mathrm{lift}})$, yet satisfies the gauge-invariant Einstein--Maxwell linearized equations to $\|\Lphys \Phi_{\mathrm{phys}}\| = \mathbf{1.348\times 10^{-7}}$ vs.\ $2.719\times 10^3$ for a random smooth control $\psi_{\mathrm{ctrl}}$---an on-shell suppression factor of \textbf{$2.02\times 10^{10}\times$}!
+\end{enumerate}
+
+\subsection{Exact Holonomy-Shifted Gravitino Ladder and Level-by-Level Index Cancellation}
+Solving the full 2D 16-component Rarita--Schwinger operator $\Drs$ (using the standardized \emph{unsquared} $\gamma$-trace norm ratio $\mathrm{gtr} \equiv \|\gamma\cdot\tilde{\psi}\|/(2\|\tilde{\psi}\|)$ throughout) on the exact complex CCMM saddle across $n_\tau \in \{-\frac{3}{2}, -\frac{1}{2}, +\frac{1}{2}, +\frac{3}{2}, +\frac{5}{2}, +\frac{7}{2}\}$ and $T_H \in \{3\times 10^{-3}, 10^{-3}, 4\times 10^{-4}\}$ yields Table~\ref{tab:ccmm_pairing} and Fig.~\ref{fig:master}(c). Whereas the real near-BPS slice displays an unshifted symmetric ladder ($|\lambda_{\pm 3/2}|/T_H = 11.994$, $|\lambda_{+5/2}|/T_H = 19.541$), the $2\pi\ii$ holonomy on the exact CCMM saddle shifts the frequency cleanly by $-\frac{1}{2}$:
+\begin{equation}
+  \frac{|\lambda_{n_\tau}^{\mathrm{SUSY}}|}{T_H} = \left|n_\tau - \frac{1}{2}\right|\cdot c_{\mathrm{RS}},
+  \qquad c_{\mathrm{RS}} = 7.7140 \;\to\; 7.7239 \;\to\; 7.7280
+  \label{eq:holonomy_ladder}
+\end{equation}
+for $T_H = 3\times 10^{-3} \to 10^{-3} \to 4\times 10^{-4}$, with $n_\tau = \pm\frac{1}{2}$ strictly gapped at $|\lambda| \approx 0.966$ ($|\lambda|/T_H \approx 966$, matching the Killing-spinor zero modes eliminated by gauge fixing), $n_\tau = +\frac{3}{2}$ at $1\times c_{\mathrm{RS}}\,T_H$ ($\mathrm{gtr} = 4.8\times 10^{-5}$), $n_\tau = +\frac{5}{2}$ and $n_\tau = -\frac{3}{2}$ forming an exact complex-conjugate pair at $2\times c_{\mathrm{RS}}\,T_H$ ($15.4306$ vs.\ $15.4286$, relative difference $1.3\times 10^{-4}$), and $n_\tau = +\frac{7}{2}$ at $3\times c_{\mathrm{RS}}\,T_H$ ($23.1324$, ratio $2.995$). Paired against the bosonic modes on the same CCMM saddle (Sub-Gate~4D-SUSY-D: $1$ surviving $U(1)_R$ boson at $k=1$, and $2$ bosons---$\mathrm{SL}(2,\mathbb{R})$ at $46.340 - 0.030\ii$ plus $U(1)_R$---for every $k \ge 2$), the one-loop determinant cancels literally level by level without zeta-function continuation:
+\begin{equation}
+  Z_{\mathrm{1\text{-}loop}}^{\mathrm{CCMM}} \;\sim\; \frac{T_H^{\;1\,(k=1\;\text{fermion }+\frac{3}{2})}}{T_H^{\;1\,(k=1\;\text{boson }U(1)_R)}}\;\prod_{k\ge 2}\frac{T_H^{\;2\,(n_\tau = k+\frac{1}{2},\, -k+\frac{1}{2})}}{T_H^{\;2\,(\mathrm{SL}(2,\mathbb{R}) + U(1)_R)}} = T_H^{\,0}.
+  \label{eq:level_cancel}
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Gate~P5-03 (Sub-Gates~C and~D): Full 2D 16-component gravitino ladder ($m_\phi = +\frac{1}{2}$, standardized unsquared $\mathrm{gtr} = \|\gamma\cdot\tilde{\psi}\|/(2\|\tilde{\psi}\|)$) and bosonic modes on the exact complex CCMM saddle vs.\ real near-1/4-BPS slice ($r_+ = 0.50, a = 0.25$).}
+\label{tab:ccmm_pairing}
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Sector / $n_\tau$} & $|n_\tau - \frac{1}{2}|$ & \textbf{CCMM $\lambda/T_H$ ($10^{-3}$)} & \textbf{CCMM $|\lambda|/T_H$} & \textbf{gtr} & \textbf{Real $|\lambda|/T_H$} & \textbf{Level} \\
+\midrule
+Gravitino $n_\tau = -\frac{3}{2}$ & $2$ & $+11.659 + 10.105\ii$ & $15.4286$ & $5.1\times 10^{-5}$ & $11.9941$ & $k=2$ conj. \\
+Gravitino $n_\tau = -\frac{1}{2}$ & $1$ & $+954.00 - 152.82\ii$ & $966.165$ & $4.4\times 10^{-2}$ & $966.459$ & Gapped \\
+Gravitino $n_\tau = +\frac{1}{2}$ & $0$ & $+954.06 + 151.99\ii$ & $966.094$ & $4.4\times 10^{-2}$ & $966.459$ & Gapped \\
+Gravitino $n_\tau = +\frac{3}{2}$ & $1$ & $+5.825 - 5.073\ii$ & $7.7239$ & $4.8\times 10^{-5}$ & $11.9941$ & $k=1$ singlet \\
+Gravitino $n_\tau = +\frac{5}{2}$ & $2$ & $+11.652 - 10.117\ii$ & $15.4306$ & $1.5\times 10^{-4}$ & $19.5410$ & $k=2$ conj. \\
+Gravitino $n_\tau = +\frac{7}{2}$ & $3$ & $+17.478 - 15.153\ii$ & $23.1324$ & $2.9\times 10^{-4}$ & $27.1735$ & $k=3$ conj. \\
+\midrule
+CCMM $n_\tau = +\frac{3}{2}$ ($T_H$) & $1$ & \multicolumn{5}{l}{$7.7140$ ($3\times 10^{-3}$) $\to 7.7239$ ($10^{-3}$) $\to \mathbf{7.7280}$ ($4\times 10^{-4}$)} \\
+CCMM Boson $n_\tau = 2$ & $k=2$ & \multicolumn{5}{l}{$45.959 - 0.224\ii$ ($3\times 10^{-3}$) $\to 46.253 - 0.075\ii$ ($10^{-3}$) $\to \mathbf{46.340 - 0.030\ii}$ ($4\times 10^{-4}$)} \\
+CCMM Boson $n_\tau = 1$ (dec) & $k=1$ & \multicolumn{5}{l}{$20.156 - 0.075\ii$ ($3\times 10^{-3}$) $\to 21.571 - 0.026\ii$ ($10^{-3}$) $\to \mathbf{22.059 - 0.011\ii}$ ($4\times 10^{-4}$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\section{Zero-Free-Parameter 4D Analytic NHEG/BHIT Slopes and $2\times 2$ $\chi_{IJ}$ Proof}
+\label{sec:nheg}
+% ==============================================================================
+Starting directly from the classical 4D KN--$\AdS_4$ thermodynamic functions $E = M/\Xi^2$, $J = Ma/\Xi^2$, $Q = q/\Xi$, $S = \pi(r_+^2 + a^2)/\Xi$, $\Omega_H = a(1+r_+^2)/(r_+^2 + a^2)$, and $\Phi_e = q r_+/(r_+^2 + a^2)$ ($L=1$, $G_4=1$), the First Law $\dd E = T_H \dd S + \Omega_H \dd J + \Phi_e \dd Q$ holds to $1.1\times 10^{-16}$ across the entire 1/4-BPS curve $a = r_+^2, q = r_+(1 + r_+^2)$ where $\Omega_H = \Phi_e \equiv 1$ (Gate~P5-04).
+
+Evaluating the low-temperature specific heat $C_{\mathrm{Sch}} = (\partial S/\partial T_H)_{J, Q}$ along the 1/4-BPS locus yields an exact elementary closed form (verified to $0.0$--$3.3\times 10^{-16}$ across $r_+ \in [0.30, 0.80]$ in Table~\ref{tab:nheg_chi}):
+\begin{equation}
+  C_{\mathrm{Sch}}(r_+) = \frac{4\pi^2 r_+^3}{(1 - r_+^2)\bigl(1 + 6 r_+^2 + r_+^4\bigr)},
+  \qquad M_{\mathrm{gap}}(r_+) = C_{\mathrm{Sch}}(r_+)^{-1}.
+  \label{eq:csch_4d}
+\end{equation}
+For the spin-2 $\mathrm{SL}(2,\mathbb{R})$ large-diffeomorphism zero modes, the Kunduri--Lucietti NHEG~\cite{Kunduri2013} $\AdS_2$ throat radius squared is $L_2^2(\theta) = \Sigma(r_+, \theta)/V_0$ with $V_0 = \frac{1}{2}\Delta_r''(r_+) = 1 + 6 r_+^2 + a^2$, whose horizon average is $\langle L_2^2\rangle_{S^2} = (r_+^2 + a^2/3)/V_0$. Combining the exact Schwarzian quadratic action $I_{\mathrm{Sch}}^{(2)}$ with the DeWitt norm $\|h^{(n)}\|_{\mathrm{DW}}^2$ cancels $V_0$ and $\Xi$ identically, producing the remarkably simple zero-free-parameter rotating 4D formula
+\begin{equation}
+  \frac{\lambda_n^{\mathrm{ten}}}{T_H} = n\,\frac{4\pi^2 C_{\mathrm{Sch}}}{S_*\,\langle L_2^2\rangle_{S^2}} = \frac{4\pi n r_+}{r_+^2 + a^2/3}.
+  \label{eq:ten_4d}
+\end{equation}
+At $a = 0$, Eq.~\eqref{eq:ten_4d} reduces to $4\pi n/r_+$ (giving $16\pi = 50.2655$ for $n=2, r_+=0.50$, verified to $-0.005\%$ in Table~\ref{tab:norm_flip}). At our benchmark rotating 1/4-BPS point $(r_+, a, q) = (0.50, 0.25, 0.625)$, Eq.~\eqref{eq:ten_4d} predicts the exact rational multiple of $\pi$:
+\begin{equation}
+  \frac{\lambda_2^{\mathrm{ten}}}{T_H}\Big|_{\text{1/4-BPS},\; r_+=0.50} = \frac{192\pi}{13} = 46.39890688\dots
+  \label{eq:192pi13}
+\end{equation}
+Direct live 2D PDE solves of $\Ocov$ (Table~\ref{tab:nheg_chi}, Fig.~\ref{fig:master}(d)) converge monotonically as $O(T_H)$ right onto~\eqref{eq:192pi13}: $46.139028$ ($-0.560\%$) at $T_H = 3\times 10^{-3}$, $46.313580$ ($-0.184\%$) at $T_H = 10^{-3}$, and \textbf{$46.371794$ ($-0.0584\%$, $B_{\mathrm{res}} = 4.7\times 10^{-6}$)} at $T_H = 3\times 10^{-4}$!
+
+Finally, the exact $2\times 2$ grand-canonical susceptibility matrix $\chi_{IJ} = \partial(J, Q)/\partial(\Omega_H, \Phi_e)|_{T_H}$ (symmetric to $9.9\times 10^{-17}$) explains the $U(1)^2 \to U(1)_R$ reduction analytically: because $\Omega_H = \Phi_e \equiv 1$ along the 1D 1/4-BPS curve, the Jacobian $\partial(\Omega_H, \Phi_e)/\partial(r_+, a)$ loses rank at $T_H = 0$, forcing one eigenvalue of $\chi_{IJ}$ to diverge as $\chi_{\mathrm{div}} = -1.290196/T_H$ along $v_{\mathrm{div}} = (+0.6549, +0.7557)$, whereas the orthogonal $U(1)_R$ combination remains strictly finite at $\chi_{\mathrm{fin}} = +0.277495$ along $v_{\mathrm{fin}} = (-0.7557, +0.6549)$ (Table~\ref{tab:nheg_chi}). Thus, in complete structural unity with Paper~IV's 5D $3\times 3$ matrix (where two eigenvalues diverge along the 2D 1/16-BPS manifold leaving $U(1)^3 \to U(1)_R$), the 1/4-BPS constraint in 4D removes exactly one bosonic $U(1)$ zero mode via a $1/T_H$ susceptibility pole, leaving precisely the single $U(1)_R$ partner required by the $\mathcal{N}=2$ Super-Schwarzian ($\mathrm{SU}(1,1|1)$).
+
+\begin{table}[t]
+\centering
+\caption{Gate~P5-04: Exact 4D 1/4-BPS Schwarzian scale $C_{\mathrm{Sch}}(r_+)$, First Law residual, $2\times 2$ susceptibility eigenvalues at $r_+=0.50$, and zero-parameter verification of $\lambda_2^{\mathrm{ten}}/T_H = 192\pi/13 = 46.398907$ against the full 2D PDE.}
+\label{tab:nheg_chi}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{1/4-BPS Radius} & $a = r_+^2$ & $q = r_+(1+r_+^2)$ & $C_{\mathrm{Sch}}(r_+)$ & \textbf{Closed Err} & \textbf{First Law} & $\lambda_2^{\mathrm{ten}}/T_H$ \\
+\midrule
+$r_+ = 0.30$ & $0.090$ & $0.327$ & $0.75662920$ & $1.5\times 10^{-16}$ & $2.2\times 10^{-16}$ & $81.335732$ \\
+$r_+ = 0.40$ & $0.160$ & $0.464$ & $1.51484661$ & $2.9\times 10^{-16}$ & $2.2\times 10^{-16}$ & $59.650493$ \\
+$\mathbf{r_+ = 0.50}$ & $\mathbf{0.250}$ & $\mathbf{0.625}$ & $\mathbf{2.56770196}$ & $\mathbf{0.0\times 10^{0}}$ & $\mathbf{1.1\times 10^{-16}}$ & $\mathbf{46.398907}$ ($192\pi/13$) \\
+$r_+ = 0.60$ & $0.360$ & $0.816$ & $4.05033011$ & $2.2\times 10^{-16}$ & $2.2\times 10^{-16}$ & $37.399913$ \\
+$r_+ = 0.70$ & $0.490$ & $1.043$ & $6.35180284$ & $1.4\times 10^{-16}$ & $8.9\times 10^{-16}$ & $30.862965$ \\
+$r_+ = 0.80$ & $0.640$ & $1.312$ & $10.6954973$ & $3.3\times 10^{-16}$ & $8.9\times 10^{-16}$ & $25.892247$ \\
+\midrule
+\multicolumn{7}{l}{\textbf{Live 2D PDE vs.\ Exact $192\pi/13 = 46.398907$ ($r_+=0.50, a=0.25$):}} \\
+\multicolumn{7}{l}{\quad $T_H=3\times 10^{-3}$ ($34\times 10$): $46.1390$ ($-0.560\%$, $B=3.3\times 10^{-5}$)\;|\; $T_H=10^{-3}$ ($34\times 10$): $46.3136$ ($-0.184\%$, $B=1.4\times 10^{-5}$)} \\
+\multicolumn{7}{l}{\quad $T_H=3\times 10^{-4}$ ($44\times 10$): $\mathbf{46.3718}$ ($\mathbf{-0.0584\%}$, $B=4.7\times 10^{-6}$)} \\
+\midrule
+\multicolumn{7}{l}{\textbf{$2\times 2$ Susceptibility $\chi_{IJ}$ ($r_+=0.50, T_H=10^{-5}$, $\mathrm{sym}=9.9\times 10^{-17}$):}} \\
+\multicolumn{7}{l}{\quad $\chi_{\mathrm{fin}} = +0.277495$ ($v_{\mathrm{fin}} = (-0.7557, +0.6549)$) \quad|\quad $T_H\chi_{\mathrm{div}} = -1.290196$ ($v_{\mathrm{div}} = (+0.6549, +0.7557)$)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==============================================================================
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{fig_p5_4d_dewitt_rxi_audit_print.png}
+  \caption{Master 4-panel summary of Paper~V (100\% generated from archived JSONs \code{gate_p5_00..04.json}). \textbf{(a)} Cross-dimensional 4D $\PT$-EP phase boundary $T_{\mathrm{EP}}^{\mathrm{cov}}(q)$ vs.\ Paper~II's decoupled $T_{\mathrm{EP}}^{\mathrm{dec}}(q)$ at $r_+/L=0.50, n_\tau=1$, showing genuine survival right at $q_{\mathrm{BPS}} = 0.625$ ($T_{\mathrm{EP}}^{\mathrm{cov}} = 0.004815$, 5-corner spread $2.2\times 10^{-4}$, inset $R^2=0.9997$ and diverging $K_{\mathrm{Pet}} = 71 \to 339$) and persistence of the complex phase down to $T_H=0$ for $q \in (0.648, q_{\max}]$. \textbf{(b)} Zero-shared-code 1D static RN--$\AdS_4$ verification of the Euclidean Electric Bilinear-Norm Sign-Flip Theorem across $r_+ \in [0.40, 1.20]$, with inset showing the spin-$a$ bilinear-norm null surface $\langle\Phi,\GDW\Phi\rangle = 0$ at $a_{\mathrm{null}} \approx 0.267$. \textbf{(c)} Holonomy-shifted gravitino ladder $|\lambda_{n_\tau}|/T_H = c_{\mathrm{RS}}|n_\tau-\frac{1}{2}|$ on the exact complexified 4D CCMM saddle ($T_H=10^{-3}$) vs.\ the unshifted real slice, with gapped $n_\tau=\pm\frac{1}{2}$ and exact $k=2$ conjugate pairing ($+\frac{5}{2}\leftrightarrow -\frac{3}{2}$). \textbf{(d)} Exact $O(T_H)$ convergence of the 2D 1/4-BPS spin-2 mode toward $192\pi/13$ ($-0.058\%$ at $T_H=3\times 10^{-4}$) and 1D static RN modes toward $16\pi$ and $40\pi/3$, alongside the cross-gate verification ledger.}
+  \label{fig:master}
+\end{figure}
+\FloatBarrier
+
+% ==============================================================================
+\section{Discussion, Cross-Dimensional Synthesis, and Reproducibility}
+\label{sec:conclusion}
+% ==============================================================================
+Placing Papers~I--V side by side under one uniform DeWitt-covariant $R_\xi$ standard yields a coherent, falsification-tested picture of rotating near-extremal quantum gravity in $D=4$ and $D=5$:
+\begin{enumerate}
+  \item \textbf{Why 4D $\PT$-EPs survive while the 5D $n_\tau=3$ bubble was falsified:} In 4D, vacuum Kerr and Kerr--$\AdS_4$ ($F_{ab}=0$) already host genuine, $8$--$9$-digit gauge-invariant rotational $\PT$-EPs in the $n_\tau = 1$ graviton sector (surviving to $9.4\times 10^{-9}$ on flat Kerr), and turning on electric charge $q$ continuously hybridizes that physical branch point with the anti-Hermitian Euclidean electric coupling $F_{01} = \ii q/r^2$ all the way to static extremal RN--$\AdS_4$. By contrast, the 5D $n_\tau=3$ bubble of~\cite{Rosero2026d} existed only in the non-orthogonal decoupled gauge $\Odec$ and vanished completely once $B_{\mathrm{cov}}$ was enforced.
+  \item \textbf{Explicit self-correction of Paper~II~\cite{Rosero2026b}:} While Paper~II's qualitative discovery of coupled 4D KN--$\AdS_4$ $\PT$-EPs is confirmed, its specific claim that $T_{\mathrm{EP}}(q)$ terminates at the 1/4-BPS charge $q_{\mathrm{BPS}} = 0.625$ is quantitatively falsified: in exact DeWitt-covariant gauge, $T_{\mathrm{EP}}^{\mathrm{cov}}(0.625) = 0.004815 \neq 0$, and the $T_H=0$ intersection shifts into the sub-BPS window $q_c^{\mathrm{cov}} \approx 0.648$. We recommend using Paper~V's covariant phase boundary whenever citing charged 4D $\PT$-EP locations.
+  \item \textbf{Unified 4D/5D Super-Schwarzian Architecture:} Both 4D 1/4-BPS KN--$\AdS_4$ and 5D 1/16-BPS CCLP exhibit the same three pillars: (i) rank-drop of the grand-canonical susceptibility matrix $\chi_{IJ}$ reducing $U(1)^2 \to U(1)_R$ (4D) and $U(1)^3 \to U(1)_R$ (5D); (ii) exact zero-free-parameter $\mathrm{SL}(2,\mathbb{R})$ slopes matching full 2D PDEs to $< 0.06\%$--$0.3\%$; and (iii) exact complexified finite-$T_H$ CCMM saddles supporting global Killing spinors, non-circular local-SUSY maps $S_{\epsilon_-}$, and holonomy-shifted gravitino ladders delivering literal integer-by-integer $T_H^0$ index cancellation.
+\end{enumerate}
+
+\paragraph{Reproducibility and Verification Protocol.}
+Every result, table entry, and plot in this paper is reproduced by running \texttt{bash reproduce\_all.sh -{}-verify-fast} (which executes all five live gates \code{P5-00}--\code{P5-04} in \texttt{-{}-fast -{}-no-write} mode, enforces all cross-gate JSON parity assertions, and verifies every file against \code{MANIFEST_SHA256.txt}) or \texttt{bash reproduce\_all.sh -{}-full} to regenerate every archived JSON dataset and Figure~\ref{fig:master} from scratch. All computational code, symbolic derivations, and verification checks were developed and audited with AI assistance (Google Gemini) and are released under the MIT license for open peer scrutiny.
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}
