@@ -1,6 +1,9 @@
 # Paper V: Cross-Dimensional DeWitt $R_\xi$ Gauge-Invariance Audit of 4D Kerr and Kerr–Newman–$\mathrm{AdS}_4$ One-Loop Quantum Gravity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25145410.svg)](https://doi.org/10.5281/zenodo.25145410)
+
 **Author:** Edwin Rosero (Independent Researcher; computational engineering, symbolic derivations, and verification assisted by Google Gemini)  
+**Zenodo Archive (`v1.0.0`):** DOI [`10.5281/zenodo.25145410`](https://doi.org/10.5281/zenodo.25145410) (Concept DOI: [`10.5281/zenodo.25145409`](https://doi.org/10.5281/zenodo.25145409))  
 **Companion Papers:**
 - **Paper I (4D Vacuum Kerr & Kerr–$\mathrm{AdS}_4$):** Zenodo DOI `10.5281/zenodo.24717016`
 - **Paper II (4D Coupled KN–$\mathrm{AdS}_4$):** Zenodo DOI `10.5281/zenodo.24738198`
