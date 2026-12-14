@@ -69,8 +69,19 @@ def verify_archived_datasets():
     assert q625["spread_rel"] < 5e-4
     assert q625["R2_sqrt"] > 0.999
     assert 0.0046 < q625["T_EP_fit"] < 0.0051
+    # v1.1 erratum: verify ALL 10 phase-curve rows have verified brackets or verified complex-at-T0 status (zero uncomputed 0.0!)
+    pc_rows = d2["kn_ads4_phase_curve"]
+    assert len(pc_rows) == 10
+    for r in pc_rows:
+        assert r["T_EP_cov_bracket_verified"] is True
+        if r["q"] <= 0.635:
+            assert r["T_EP_dec_bracket_verified"] is True and r["T_EP_dec"] > 0.0
+        else:
+            assert r["dec_status"] == "complex_at_T0" and r["T_EP_dec"] is None and abs(r["dec_T5e5_lam"][1]) > 0.5
+    row625 = [r for r in pc_rows if abs(r["q"] - 0.625) < 1e-6][0]
+    assert 0.0017 < row625["T_EP_dec"] < 0.0021 and row625["T_EP_cov"] > 2.2 * row625["T_EP_dec"]
     assert d2["rotating_a16_rxi_5corner"]["spread_rel"] < 1e-2
-    print("  [PASS] Gate P5-02: Flat Kerr, Kerr-AdS4, q=0.625 5-corner/monodromy/Petermann, & a=0.16 checks.")
+    print("  [PASS] Gate P5-02: Flat Kerr, Kerr-AdS4, 10-row bracket-verified cov/dec phase curve, q=0.625, & a=0.16 checks.")
 
     # 4. P5-03 complex CCMM Killing spinors, S_{eps_-}, & holonomy-shifted gravitino pairing
     ks = d3["subgate_A_killing_spinors"]["audit"]

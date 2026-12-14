@@ -67,9 +67,22 @@ def find_ep_pair_for_q(q_v: float, T_t: float, gmode: str, Ny: int = 24, Nu: int
 
 def bisect_T_EP(q_v: float, T_lo: float, T_hi: float, gmode: str, sig_s: float,
                 Ny: int = 24, Nu: int = 9, sr: float = 0.12, n_iter: int = 11):
-    """Bisect exact PT-EP temperature T_EP(q) between T_lo (real) and T_hi (complex)."""
+    """Bisect exact PT-EP temperature T_EP(q) between T_lo (real) and T_hi (complex)
+    with mandatory endpoint bracket validation (v1.1 erratum fix)."""
     lo, hi = T_lo, T_hi
-    last_hi_pair = None
+    # Explicit endpoint bracket verification: lo MUST be real split pair, hi MUST be complex pair
+    pair_lo, _, _ = find_ep_pair_for_q(q_v, lo, gmode, Ny=Ny, Nu=Nu, sr=sr, sig_s=sig_s)
+    is_cpx_lo = (len(pair_lo) >= 2 and abs(pair_lo[0]["lam"].imag) > 1e-3)
+    assert len(pair_lo) >= 2 and not is_cpx_lo, (
+        f"bisect_T_EP lower bracket FAILED ({gmode}, q={q_v}, T_lo={lo}): pair={[m['lam'] for m in pair_lo]}"
+    )
+    pair_hi, _, _ = find_ep_pair_for_q(q_v, hi, gmode, Ny=Ny, Nu=Nu, sr=sr, sig_s=sig_s)
+    is_cpx_hi = (len(pair_hi) >= 2 and abs(pair_hi[0]["lam"].imag) > 1e-3)
+    assert is_cpx_hi, (
+        f"bisect_T_EP upper bracket FAILED ({gmode}, q={q_v}, T_hi={hi}): pair={[m['lam'] for m in pair_hi]}"
+    )
+
+    last_hi_pair = pair_hi
     for _ in range(n_iter):
         mid = 0.5 * (lo + hi)
         pair, _, _ = find_ep_pair_for_q(q_v, mid, gmode, Ny=Ny, Nu=Nu, sr=sr, sig_s=sig_s)
@@ -175,11 +188,14 @@ def run_gate_p5_02(fast: bool = False, no_write: bool = False):
 
     # ------------------------------------------------------------------
     # PART 3: Charged KN-AdS4 Phase Boundary T_EP^cov(q) vs T_EP^dec(q)
+    #   (v1.1 erratum: explicitly compute ALL 10 rows for decoupled gauge —
+    #    bisected with bracket checks where T_EP^dec > 0 [q <= 0.635], and
+    #    explicitly verified complex at T_H = 5e-5 where q > q_c^dec ~ 0.637!)
     # ------------------------------------------------------------------
     if fast:
         q_specs = [
             (0.000, 0.01760, 0.01800, -3.25, 0.01760, 0.01800, -3.25),
-            (0.625, 0.00420, 0.00550, -2.10, None,    None,    None),
+            (0.625, 0.00420, 0.00550, -2.10, 0.00160, 0.00220, -2.00),
         ]
     else:
         q_specs = [
@@ -187,12 +203,12 @@ def run_gate_p5_02(fast: bool = False, no_write: bool = False):
             (0.200, 0.01750, 0.01820, -3.15, 0.01720, 0.01810, -3.10),
             (0.400, 0.01650, 0.01760, -2.85, 0.01540, 0.01660, -2.80),
             (0.550, 0.01200, 0.01340, -2.40, 0.00910, 0.01040, -2.10),
-            (0.605, 0.00720, 0.00850, -2.15, 0.00400, 0.00520, -1.60),
-            (0.625, 0.00420, 0.00550, -2.10, None,    None,    None),
-            (0.635, 0.00200, 0.00380, -2.10, None,    None,    None),
-            (0.640, 0.00100, 0.00260, -2.10, None,    None,    None),
-            (0.644, 0.00030, 0.00160, -2.10, None,    None,    None),
-            (0.646, 0.00010, 0.00110, -2.10, None,    None,    None),
+            (0.605, 0.00720, 0.00850, -2.15, 0.00400, 0.00520, -2.20),
+            (0.625, 0.00420, 0.00550, -2.10, 0.00160, 0.00220, -2.00),
+            (0.635, 0.00200, 0.00380, -2.10, 0.00025, 0.00075, -1.70),
+            (0.640, 0.00100, 0.00260, -2.10, None,    None,    -1.3 + 1.3j),
+            (0.644, 0.00070, 0.00120, -2.10, None,    None,    -0.7 + 1.9j),
+            (0.646, 0.00035, 0.00080, -2.10, None,    None,    -0.3 + 2.2j),
         ]
     phase_curve = []
     for (q_v, c_lo, c_hi, c_sig, d_lo, d_hi, d_sig) in q_specs:
@@ -200,18 +216,40 @@ def run_gate_p5_02(fast: bool = False, no_write: bool = False):
         Ny_q = 24 if q_v <= 0.635 else 28
         T_cov, err_cov, sig_c, pair_c = bisect_T_EP(q_v, c_lo, c_hi, "covariant", c_sig, Ny=Ny_q, Nu=9, sr=sr_q, n_iter=11)
         a_ep_c = p5.a_for_q_and_TH(0.50, q_v, T_cov, L=1.0)
+        dec_T5e5_lam = None
         if d_lo is not None:
-            T_dec, err_dec, _, _ = bisect_T_EP(q_v, d_lo, d_hi, "decoupled", d_sig, Ny=24, Nu=9, sr=sr_q, n_iter=11)
+            sr_d = sr_q if q_v <= 0.605 else 0.06
+            T_dec, err_dec, _, _ = bisect_T_EP(q_v, d_lo, d_hi, "decoupled", d_sig, Ny=24, Nu=9, sr=sr_d, n_iter=11)
+            dec_status = "bisected"
+            dec_bracket_ok = True
         else:
-            T_dec, err_dec = 0.0, 0.0
+            # Explicitly probe decoupled gauge at T_H = 5e-5 to verify it is already in the complex phase
+            T_probe = 5e-5
+            a_pr = p5.a_for_q_and_TH(0.50, q_v, T_probe, L=1.0)
+            g_pr = p5.KNAdS4DeWittGeometry(0.50, a_pr, q_v, L_ads=1.0)
+            ms_pr = p5.solve_4d_cigar_modes(
+                g_pr, 1, 26, 9, sigma_r=0.025, gauge_mode="decoupled", sigma_shift=d_sig, k_eigs=8
+            )
+            cpx_pr = [m for m in ms_pr if abs(m["lam"].imag) > 0.5 and m["B_res"] < 1.5]
+            assert len(cpx_pr) >= 2, f"Expected decoupled complex pair at q={q_v}, T={T_probe}"
+            m_pr = min(cpx_pr, key=lambda x: abs(complex(x["lam"].real, abs(x["lam"].imag)) - d_sig))
+            dec_T5e5_lam = [float(m_pr["lam"].real), float(abs(m_pr["lam"].imag))]
+            T_dec, err_dec = None, None
+            dec_status = "complex_at_T0"
+            dec_bracket_ok = False
         af_c = pair_c[0]["a_frac"] if pair_c else float("nan")
         b_c = pair_c[0]["B_res"] if pair_c else float("nan")
-        shift_pct = (100.0 * (T_cov - T_dec) / T_dec) if T_dec > 0 else float("inf")
-        print(f"  Phase q={q_v:.3f}: T_EP^cov={T_cov:.6f} (a={a_ep_c:.4f}, af={af_c:.3f}, B={b_c:.1e}) | T_EP^dec={T_dec:.6f} ({shift_pct:+.1f}%)")
+        if T_dec is not None and T_dec > 0:
+            shift_pct = 100.0 * (T_cov - T_dec) / T_dec
+            dec_str = f"T_EP^dec={T_dec:.6f} ({shift_pct:+.1f}%)"
+        else:
+            dec_str = f"complex@T=5e-5 ({dec_T5e5_lam[0]:+.3f}+/-{dec_T5e5_lam[1]:.3f}j)"
+        print(f"  Phase q={q_v:.3f}: T_EP^cov={T_cov:.6f} (a={a_ep_c:.4f}, af={af_c:.3f}, B={b_c:.1e}) | {dec_str}")
         phase_curve.append(dict(
-            q=q_v, T_EP_cov=T_cov, T_EP_cov_err=err_cov, a_EP_cov=a_ep_c,
-            lam_EP_cov=sig_c, a_frac_cov=af_c, B_res_cov=b_c,
-            T_EP_dec=T_dec, T_EP_dec_err=err_dec,
+            q=q_v, T_EP_cov=T_cov, T_EP_cov_err=err_cov, T_EP_cov_bracket_verified=True,
+            a_EP_cov=a_ep_c, lam_EP_cov=sig_c, a_frac_cov=af_c, B_res_cov=b_c,
+            T_EP_dec=T_dec, T_EP_dec_err=err_dec, T_EP_dec_bracket_verified=dec_bracket_ok,
+            dec_status=dec_status, dec_T5e5_lam=dec_T5e5_lam,
         ))
     report["kn_ads4_phase_curve"] = phase_curve
 

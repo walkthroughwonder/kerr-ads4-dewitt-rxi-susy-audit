@@ -73,7 +73,7 @@ def render_figure():
     pc = d2["kn_ads4_phase_curve"]
     qs = np.array([r["q"] for r in pc])
     T_cov = np.array([r["T_EP_cov"] for r in pc])
-    pc_dec = [r for r in pc if r["q"] <= 0.625]
+    pc_dec = [r for r in pc if r.get("T_EP_dec") is not None]
     qs_d = np.array([r["q"] for r in pc_dec])
     T_dec = np.array([r["T_EP_dec"] for r in pc_dec])
 
@@ -83,10 +83,11 @@ def render_figure():
     T_fill = np.concatenate([T_cov, [0.0, 0.0]])
     ax.fill_between(q_fill, T_fill, 0.022, color=c_cov, alpha=0.08, label=r"Covariant $\mathcal{PT}$-broken phase ($\mathrm{Im}\,\lambda \neq 0$)")
     ax.plot(qs, T_cov, "-o", color=c_cov, lw=2.2, ms=5.5, zorder=5,
-            label=r"Exact DeWitt-covariant $T_{\mathrm{EP}}^{\mathrm{cov}}(q)$")
+            label=r"Exact DeWitt-covariant $T_{\mathrm{EP}}^{\mathrm{cov}}(q)$ ($q_c^{\mathrm{cov}} \approx 0.648$)")
     ax.plot([qs[-1], 0.648], [T_cov[-1], 0.0], ":", color=c_cov, lw=1.7, zorder=4)
     ax.plot(qs_d, T_dec, "--s", color=c_dec, lw=1.8, ms=4.8, zorder=4,
-            label=r"Decoupled gauge $T_{\mathrm{EP}}^{\mathrm{dec}}(q)$ (Paper II)")
+            label=r"DeWitt decoupled $T_{\mathrm{EP}}^{\mathrm{dec}}(q)$ ($q_c^{\mathrm{dec}} \approx 0.637$)")
+    ax.plot([qs_d[-1], 0.637], [T_dec[-1], 0.0], ":", color=c_dec, lw=1.5, zorder=3)
     ax.axvline(0.625, color=c_gld, ls="-.", lw=1.35, alpha=0.85, zorder=3)
     ax.axvline(q_max, color="#111827", ls=":", lw=1.1, alpha=0.6)
 
